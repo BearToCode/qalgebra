@@ -6,10 +6,53 @@ use std::{
 };
 
 use crate::base::{
+    Scalar,
     dimension::{DimInv, DimMul},
-    kind::{KindAdd, TemperatureKind},
-    quantity::{Quantity, Scalar},
+    kind::{AngleKind, KindAdd, TemperatureKind},
+    quantity::Quantity,
 };
+
+/// Angles, whose trigonometric functions are ratios.
+impl Quantity<(), AngleKind> {
+    pub const HALF_TURN: Self = Self::from_base(std::f64::consts::PI as Scalar);
+    pub const FULL_TURN: Self = Self::from_base(2.0 * std::f64::consts::PI as Scalar);
+
+    #[inline]
+    pub fn sin(self) -> Quantity {
+        Quantity::from_base(self.value.sin())
+    }
+
+    #[inline]
+    pub fn cos(self) -> Quantity {
+        Quantity::from_base(self.value.cos())
+    }
+
+    #[inline]
+    pub fn tan(self) -> Quantity {
+        Quantity::from_base(self.value.tan())
+    }
+
+    #[inline]
+    pub fn sin_cos(self) -> (Quantity, Quantity) {
+        let (sin, cos) = self.value.sin_cos();
+        (Quantity::from_base(sin), Quantity::from_base(cos))
+    }
+
+    #[inline]
+    pub fn sinh(self) -> Quantity {
+        Quantity::from_base(self.value.sinh())
+    }
+
+    #[inline]
+    pub fn cosh(self) -> Quantity {
+        Quantity::from_base(self.value.cosh())
+    }
+
+    #[inline]
+    pub fn tanh(self) -> Quantity {
+        Quantity::from_base(self.value.tanh())
+    }
+}
 
 // Additions
 impl<D, K: KindAdd> Add for Quantity<D, K> {

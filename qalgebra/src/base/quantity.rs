@@ -4,17 +4,10 @@
 use std::{marker::PhantomData, num::FpCategory};
 
 use crate::base::{
+    Scalar,
     dimension::{DimInv, DimPow, DimRoot, E},
     kind::AngleKind,
 };
-
-/// A floating point number.
-#[cfg(not(feature = "f32"))]
-pub type Scalar = f64;
-
-/// A floating point number.
-#[cfg(feature = "f32")]
-pub type Scalar = f32;
 
 pub struct Quantity<D = (), K = ()> {
     /// The value in the base units.
@@ -174,44 +167,77 @@ impl<D, K> Quantity<D, K> {
     }
 }
 
-/// Angles, whose trigonometric functions are ratios.
-impl Quantity<(), AngleKind> {
-    pub const HALF_TURN: Self = Self::from_base(std::f64::consts::PI as Scalar);
-    pub const FULL_TURN: Self = Self::from_base(2.0 * std::f64::consts::PI as Scalar);
+/// Defines a quantity in a module of its own, with its units: each with its coefficient, and its
+/// constant if it has one, then its abbreviation, its singular and its plural.
+macro_rules! quantity {
+    (
+        $(#[$doc:meta])*
+        $module:ident: $name:ident = $type:ty;
+        $(
+            $unit:ident: $coefficient:expr $(, $constant:expr)?;
+            $abbreviation:literal, $singular:literal, $plural:literal;
+        )+
+    ) => {
+        $(#[$doc])*
+        pub mod $module {
+            #[allow(unused_imports)]
+            use super::*;
+            use super::super::Scalar;
 
-    #[inline]
-    pub fn sin(self) -> Quantity {
-        Quantity::from_base(self.value.sin())
-    }
+            $(#[$doc])*
+            pub type $name = $type;
 
-    #[inline]
-    pub fn cos(self) -> Quantity {
-        Quantity::from_base(self.value.cos())
-    }
+            $(
+                #[doc = concat!("The ", $singular, ", ", $abbreviation, ".")]
+                // With no derives, which thousands of units would take long to compile
+                #[allow(non_camel_case_types)]
+                pub struct $unit;
 
-    #[inline]
-    pub fn tan(self) -> Quantity {
-        Quantity::from_base(self.value.tan())
-    }
+                impl Unit for $unit {
+                    type Quantity = $name;
+                    const COEFFICIENT: Scalar = $coefficient;
+                    const CONSTANT: Scalar = quantity!(@constant $($constant)?);
+                    const ABBREVIATION: &'static str = $abbreviation;
+                    const SINGULAR: &'static str = $singular;
+                    const PLURAL: &'static str = $plural;
+                }
+            )+
+        }
+    };
+    (@constant) => { 0.0 };
+    (@constant $constant:expr) => { $constant };
+}
 
-    #[inline]
-    pub fn sin_cos(self) -> (Quantity, Quantity) {
-        let (sin, cos) = self.value.sin_cos();
-        (Quantity::from_base(sin), Quantity::from_base(cos))
-    }
-
-    #[inline]
-    pub fn sinh(self) -> Quantity {
-        Quantity::from_base(self.value.sinh())
-    }
-
-    #[inline]
-    pub fn cosh(self) -> Quantity {
-        Quantity::from_base(self.value.cosh())
-    }
-
-    #[inline]
-    pub fn tanh(self) -> Quantity {
-        Quantity::from_base(self.value.tanh())
-    }
+/// The factor of a prefix of a unit.
+#[rustfmt::skip]
+macro_rules! prefix {
+    (yotta) => { 1.0_E24 };
+    (zetta) => { 1.0_E21 };
+    (exa) => { 1.0_E18 };
+    (peta) => { 1.0_E15 };
+    (tera) => { 1.0_E12 };
+    (giga) => { 1.0_E9 };
+    (mega) => { 1.0_E6 };
+    (kilo) => { 1.0_E3 };
+    (hecto) => { 1.0_E2 };
+    (deca) => { 1.0_E1 };
+    (none) => { 1.0_E0 };
+    (deci) => { 1.0_E-1 };
+    (centi) => { 1.0_E-2 };
+    (milli) => { 1.0_E-3 };
+    (micro) => { 1.0_E-6 };
+    (nano) => { 1.0_E-9 };
+    (pico) => { 1.0_E-12 };
+    (femto) => { 1.0_E-15 };
+    (atto) => { 1.0_E-18 };
+    (zepto) => { 1.0_E-21 };
+    (yocto) => { 1.0_E-24 };
+    (yobi) => { 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0 };
+    (zebi) => { 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0 };
+    (exbi) => { 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0 };
+    (pebi) => { 1024.0 * 1024.0 * 1024.0 * 1024.0 * 1024.0 };
+    (tebi) => { 1024.0 * 1024.0 * 1024.0 * 1024.0 };
+    (gibi) => { 1024.0 * 1024.0 * 1024.0 };
+    (mebi) => { 1024.0 * 1024.0 };
+    (kibi) => { 1024.0 };
 }
