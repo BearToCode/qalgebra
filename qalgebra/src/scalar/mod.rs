@@ -1,3 +1,5 @@
+//! Implementation of quantities for scalar quantities.
+
 #[macro_use]
 pub mod quantity;
 

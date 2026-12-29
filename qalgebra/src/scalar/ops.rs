@@ -5,15 +5,18 @@ use std::{
     ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Rem, RemAssign, Sub, SubAssign},
 };
 
-use crate::base::{
-    Scalar,
-    dimension::{DimInv, DimMul},
-    kind::{AngleKind, KindAdd, TemperatureKind},
-    quantity::Quantity,
+use crate::{
+    scalar::{
+        Scalar,
+        dimension::{DimInv, DimMul},
+        kind::{KindAdd, TemperatureKind},
+        quantity::Quantity,
+    },
+    si::{angle::Angle, ratio::Ratio},
 };
 
 /// Angles, whose trigonometric functions are ratios.
-impl Quantity<(), AngleKind> {
+impl Angle {
     pub const HALF_TURN: Self = Self::from_base(std::f64::consts::PI as Scalar);
     pub const FULL_TURN: Self = Self::from_base(2.0 * std::f64::consts::PI as Scalar);
 
@@ -237,5 +240,38 @@ impl<'a, D, K: KindAdd> Sum<&'a Self> for Quantity<D, K> {
     #[inline]
     fn sum<I: Iterator<Item = &'a Self>>(iter: I) -> Self {
         Self::from_base(iter.map(|quantity| quantity.value).sum())
+    }
+}
+
+// Implicit conversions of scalars to ratios in operations
+impl Add<Ratio> for Scalar {
+    type Output = Ratio;
+    #[inline]
+    fn add(self, rhs: Ratio) -> Self::Output {
+        Ratio::from_base(self + rhs.value)
+    }
+}
+
+impl Add<Scalar> for Ratio {
+    type Output = Ratio;
+    #[inline]
+    fn add(self, rhs: Scalar) -> Self::Output {
+        Ratio::from_base(self.value + rhs)
+    }
+}
+
+impl Sub<Ratio> for Scalar {
+    type Output = Ratio;
+    #[inline]
+    fn sub(self, rhs: Ratio) -> Self::Output {
+        Ratio::from_base(self - rhs.value)
+    }
+}
+
+impl Sub<Scalar> for Ratio {
+    type Output = Ratio;
+    #[inline]
+    fn sub(self, rhs: Scalar) -> Self::Output {
+        Ratio::from_base(self.value - rhs)
     }
 }

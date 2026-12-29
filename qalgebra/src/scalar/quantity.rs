@@ -3,7 +3,7 @@
 
 use std::{marker::PhantomData, num::FpCategory};
 
-use crate::base::{
+use crate::scalar::{
     Scalar,
     dimension::{DimInv, DimPow, DimRoot, E},
     kind::AngleKind,
