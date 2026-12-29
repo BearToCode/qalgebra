@@ -32,6 +32,27 @@ pub trait Unit {
     const PLURAL: &'static str;
 }
 
+/// Generic trait for quantities which can be built from the SI base scalar value.
+pub trait FromBase {
+    fn from_base(si: Scalar) -> Self;
+}
+/// Generic trait for quantities that can provide the SI base scalar value.
+pub trait ToBase {
+    fn to_base(self) -> Scalar;
+}
+
+impl<D, K> FromBase for Quantity<D, K> {
+    fn from_base(si: Scalar) -> Self {
+        Self::from_base(si)
+    }
+}
+
+impl<D, K> ToBase for Quantity<D, K> {
+    fn to_base(self) -> Scalar {
+        self.value
+    }
+}
+
 impl<D, K> Quantity<D, K> {
     pub const ZERO: Self = Self::from_base(0.0);
 

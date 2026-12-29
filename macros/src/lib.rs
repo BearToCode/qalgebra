@@ -1,4 +1,7 @@
-mod quantities;
+mod axis;
+mod matrix;
+mod quantity;
+mod tuple;
 
 use proc_macro::TokenStream;
 
@@ -20,5 +23,39 @@ pub fn exponent_tables(_: TokenStream) -> TokenStream {
         None => 12, // default
     };
 
-    quantities::exponent_tables(MAX).into()
+    quantity::exponent_tables(MAX).into()
+}
+
+/// Implements `Append` for each pair of tuples of up to this many quantities
+/// together. The tuples have a maximum length which can be configured through
+/// the `QALGEBRA_MAX_TUPLE_LENGTH` environmental variable, 12 by default.
+#[doc(hidden)]
+#[proc_macro]
+pub fn tuple_appends(_: TokenStream) -> TokenStream {
+    const MAX: usize = match option_env!("QALGEBRA_MAX_TUPLE_LENGTH") {
+        Some(s) => match usize::from_str_radix(s, 10) {
+            Ok(n) => n,
+            Err(_) => panic!("QALGEBRA_MAX_TUPLE_LENGTH must be an unsigned integer"),
+        },
+        None => 12, // default
+    };
+
+    tuple::tuple_appends(MAX).into()
+}
+
+/// Implements `Slice` for each run of entries of the tuples of up to this
+/// many quantities. The tuples have a maximum length which can be configured through
+/// the `QALGEBRA_MAX_TUPLE_LENGTH` environmental variable, 12 by default.
+#[doc(hidden)]
+#[proc_macro]
+pub fn tuple_slices(_: TokenStream) -> TokenStream {
+    const MAX: usize = match option_env!("QALGEBRA_MAX_TUPLE_LENGTH") {
+        Some(s) => match usize::from_str_radix(s, 10) {
+            Ok(n) => n,
+            Err(_) => panic!("QALGEBRA_MAX_TUPLE_LENGTH must be an unsigned integer"),
+        },
+        None => 12, // default
+    };
+
+    tuple::tuple_slices(MAX).into()
 }

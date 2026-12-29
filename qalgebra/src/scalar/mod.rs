@@ -28,6 +28,6 @@ pub type Scalar = f32;
 #[macro_export]
 macro_rules! q {
     ($value:literal $unit:ident) => {
-        $crate::base::quantity::Quantity::new::<$unit>($value)
+        $crate::scalar::quantity::Quantity::new::<$unit>($value)
     };
 }
