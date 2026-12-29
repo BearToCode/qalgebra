@@ -41,6 +41,14 @@ impl<Rows, Cols, const R: usize, const C: usize> QMatrix<Rows, Cols, R, C> {
     }
 }
 
+impl<Q: ToBase, const R: usize, const C: usize> Uniform<Q, R, C> {
+    /// Build from rows of quantities, as `qmatrix!` does with a single quantity.
+    pub fn from_rows(rows: [[Q; C]; R]) -> Self {
+        let rows = rows.map(|row| row.map(Q::to_base));
+        Self::from_base(SMatrix::from_fn(|i, j| rows[i][j]))
+    }
+}
+
 impl<Rows: Axis<R>, Cols: Axis<C>, const R: usize, const C: usize> QMatrix<Rows, Cols, R, C> {
     /// The entry `(I, J)`.
     pub fn at<const I: usize, const J: usize>(&self) -> <Rows as Entry<Cols, I, J>>::Q

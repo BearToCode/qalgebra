@@ -4,6 +4,7 @@
 pub mod quantity;
 
 pub mod dimension;
+pub mod fmt;
 pub mod kind;
 pub mod ops;
 pub mod si;
@@ -20,7 +21,7 @@ pub type Scalar = f32;
 ///
 /// Example:
 /// ```
-/// use qalgebra::si::Length::{meter, kilometer};
+/// use qalgebra::{q, si::length::{Length, kilometer, meter}};
 ///
 /// const RUNWAY: Length = q!(2.0 kilometer);
 /// assert_eq!(RUNWAY, q!(2000.0 meter));

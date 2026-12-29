@@ -1,6 +1,7 @@
 //! Operators implementation for [`Quantity`]
 
 use std::{
+    cmp::Ordering,
     iter::Sum,
     ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Rem, RemAssign, Sub, SubAssign},
 };
@@ -12,48 +13,21 @@ use crate::{
         kind::{KindAdd, TemperatureKind},
         quantity::Quantity,
     },
-    si::{angle::Angle, ratio::Ratio},
+    si::ratio::Ratio,
 };
 
-/// Angles, whose trigonometric functions are ratios.
-impl Angle {
-    pub const HALF_TURN: Self = Self::from_base(std::f64::consts::PI as Scalar);
-    pub const FULL_TURN: Self = Self::from_base(2.0 * std::f64::consts::PI as Scalar);
-
+// Comparisons
+impl<D, K> PartialEq for Quantity<D, K> {
     #[inline]
-    pub fn sin(self) -> Quantity {
-        Quantity::from_base(self.value.sin())
+    fn eq(&self, other: &Self) -> bool {
+        self.value == other.value
     }
+}
 
+impl<D, K> PartialOrd for Quantity<D, K> {
     #[inline]
-    pub fn cos(self) -> Quantity {
-        Quantity::from_base(self.value.cos())
-    }
-
-    #[inline]
-    pub fn tan(self) -> Quantity {
-        Quantity::from_base(self.value.tan())
-    }
-
-    #[inline]
-    pub fn sin_cos(self) -> (Quantity, Quantity) {
-        let (sin, cos) = self.value.sin_cos();
-        (Quantity::from_base(sin), Quantity::from_base(cos))
-    }
-
-    #[inline]
-    pub fn sinh(self) -> Quantity {
-        Quantity::from_base(self.value.sinh())
-    }
-
-    #[inline]
-    pub fn cosh(self) -> Quantity {
-        Quantity::from_base(self.value.cosh())
-    }
-
-    #[inline]
-    pub fn tanh(self) -> Quantity {
-        Quantity::from_base(self.value.tanh())
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        self.value.partial_cmp(&other.value)
     }
 }
 
@@ -243,7 +217,15 @@ impl<'a, D, K: KindAdd> Sum<&'a Self> for Quantity<D, K> {
     }
 }
 
-// Implicit conversions of scalars to ratios in operations
+/// A plain number is a ratio.
+impl From<Scalar> for Ratio {
+    #[inline]
+    fn from(value: Scalar) -> Self {
+        Self::from_base(value)
+    }
+}
+
+/// Implicit conversions of scalars to ratios in operations
 impl Add<Ratio> for Scalar {
     type Output = Ratio;
     #[inline]

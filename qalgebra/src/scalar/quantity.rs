@@ -3,12 +3,27 @@
 
 use std::{marker::PhantomData, num::FpCategory};
 
-use crate::scalar::{
-    Scalar,
-    dimension::{DimInv, DimPow, DimRoot, E},
-    kind::AngleKind,
+use crate::{
+    scalar::{
+        Scalar,
+        dimension::{DimInv, DimPow, DimRoot, E},
+        kind::AngleKind,
+    },
+    si::angle::Angle,
 };
 
+/// A value of the [dimension](super::dimension) `D` and of the [kind](super::kind) `K`,
+/// stored in the base units of the SI. Its quantities have names, such as
+/// [`Length`](crate::si::length::Length) for `Quantity<m>`, and are written in their units
+/// with [`q!`](crate::q):
+///
+/// ```
+/// use qalgebra::{q, si::length::{Length, kilometer, meter}};
+///
+/// const RUNWAY: Length = q!(2.0 kilometer);
+/// assert_eq!(RUNWAY, q!(2000.0 meter));
+/// ```
+#[repr(transparent)]
 pub struct Quantity<D = (), K = ()> {
     /// The value in the base units.
     pub value: Scalar,
@@ -185,6 +200,64 @@ impl<D, K> Quantity<D, K> {
         D: DimRoot<E<3>>,
     {
         Quantity::from_base(self.value.cbrt())
+    }
+}
+
+/// Angles, whose trigonometric functions are ratios.
+impl Angle {
+    pub const HALF_TURN: Self = Self::from_base(std::f64::consts::PI as Scalar);
+    pub const FULL_TURN: Self = Self::from_base(2.0 * std::f64::consts::PI as Scalar);
+
+    #[inline]
+    pub fn sin(self) -> Quantity {
+        Quantity::from_base(self.value.sin())
+    }
+
+    #[inline]
+    pub fn cos(self) -> Quantity {
+        Quantity::from_base(self.value.cos())
+    }
+
+    #[inline]
+    pub fn tan(self) -> Quantity {
+        Quantity::from_base(self.value.tan())
+    }
+
+    #[inline]
+    pub fn sin_cos(self) -> (Quantity, Quantity) {
+        let (sin, cos) = self.value.sin_cos();
+        (Quantity::from_base(sin), Quantity::from_base(cos))
+    }
+
+    #[inline]
+    pub fn sinh(self) -> Quantity {
+        Quantity::from_base(self.value.sinh())
+    }
+
+    #[inline]
+    pub fn cosh(self) -> Quantity {
+        Quantity::from_base(self.value.cosh())
+    }
+
+    #[inline]
+    pub fn tanh(self) -> Quantity {
+        Quantity::from_base(self.value.tanh())
+    }
+}
+
+impl<D, K> Clone for Quantity<D, K> {
+    #[inline]
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+impl<D, K> Copy for Quantity<D, K> {}
+
+impl<D, K> Default for Quantity<D, K> {
+    #[inline]
+    fn default() -> Self {
+        Self::ZERO
     }
 }
 

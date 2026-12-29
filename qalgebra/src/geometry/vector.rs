@@ -128,9 +128,10 @@ pub mod conversions {
     use crate::scalar::quantity::ToBase;
 
     /// From fixed size arrays.
-    impl<Q: ToBase + Copy, const N: usize> From<[Q; N]> for UVector<Q, N> {
+    impl<Q: ToBase, const N: usize> From<[Q; N]> for UVector<Q, N> {
         fn from(entries: [Q; N]) -> Self {
-            Self::from_base(SMatrix::from_fn(|i, _| entries[i].to_base()))
+            let entries = entries.map(Q::to_base);
+            Self::from_base(SMatrix::from_fn(|i, _| entries[i]))
         }
     }
 
