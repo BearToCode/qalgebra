@@ -65,6 +65,7 @@ pub mod marker {
     use std::{marker::PhantomData, ops::Div};
 
     /// Marker struct for the inverse of an axis.
+    #[derive(Debug)]
     pub struct Inverse<A>(PhantomData<A>);
 
     impl<A: Axis<N, Inv = Inverse<A>>, const N: usize> Axis<N> for Inverse<A> {
@@ -80,6 +81,7 @@ pub mod marker {
     }
 
     /// Marker struct for an axis holding the same value.
+    #[derive(Debug)]
     pub struct Same<Q>(PhantomData<Q>);
 
     impl<Q, const N: usize> Axis<N> for Same<Q> {
@@ -91,6 +93,7 @@ pub mod marker {
     }
 
     /// Marker trait for the columns of a matrix holding the same values.
+    #[derive(Debug)]
     pub struct Free;
 }
 
@@ -177,6 +180,44 @@ pub mod diagonal {
     }
 
     for_each_tuple!(impl_tuple_diagonal);
+}
+
+/// Traits for matrices whose rows and columns are related.
+pub mod relation {
+    use super::marker::*;
+    use crate::{geometry::vector::Unit, si::ratio::Ratio};
+    use std::ops::Div;
+
+    /// The rows `Self` of a matrix with the columns `Cols` that maps its space to itself, so that
+    /// its powers are of its own quantities, and can be added up in its exponential: the same as
+    /// the columns, or those of a [`Uniform`](crate::Uniform) matrix of ratios.
+    pub trait SameSpace<Cols> {}
+
+    impl<A> SameSpace<A> for A {}
+
+    impl SameSpace<Free> for Same<Ratio> {}
+
+    /// The rows `Self` of a matrix with the columns `Cols`, whose entries are then all of one
+    /// quantity, as norms need since they add them up.
+    pub trait Homogeneous<Cols> {
+        /// The quantity of the entries.
+        type Q;
+    }
+
+    // A uniform matrix
+    impl<Q> Homogeneous<Free> for Same<Q> {
+        type Q = Q;
+    }
+
+    // A vector of a single quantity, which keeps its kind
+    impl<Q> Homogeneous<Unit> for Same<Q> {
+        type Q = Q;
+    }
+
+    // Rows and columns of a single quantity each
+    impl<R: Div<C>, C> Homogeneous<Same<C>> for Same<R> {
+        type Q = R::Output;
+    }
 }
 
 /// Traits for axis operations.

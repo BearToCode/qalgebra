@@ -7,7 +7,7 @@ use proc_macro::TokenStream;
 
 /// Implements the arithmetic of the exponents of the base units from `-max` to `max`,
 /// as the types `E<N>`: their sums and products, their exact quotients, and the nodes
-/// they make in the dimension of a quantity.
+/// they make in the dimension of a quantity. Then the exponents of the counts from 1 to 127.
 ///
 /// Used by [`qalgebra::base::dimension`].
 ///

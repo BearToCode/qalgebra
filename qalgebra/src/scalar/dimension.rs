@@ -13,6 +13,15 @@ use std::marker::PhantomData;
 /// of arithmetic operations.
 pub struct E<const N: i8>;
 
+/// The number `N` of factors of a product, from 1 to 127, which raises their quantity to its
+/// [`Exponent`].
+pub struct Count<const N: usize>;
+
+/// The exponent [`E`] of a [`Count`].
+pub trait Exponent {
+    type E;
+}
+
 /// The returned dimensions of an arithmetic operation.
 pub trait Node {
     type m<N>;

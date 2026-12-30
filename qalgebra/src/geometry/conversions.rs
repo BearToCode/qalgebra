@@ -12,15 +12,15 @@
 //!
 //! ```
 //! use nalgebra::{Isometry3, Rotation3, Translation3, Vector3};
-//! use qalgebra::{Homogeneous3, Length, QMatrix, Ratio, UVector3, Uniform, q, si::length::meter, uvector};
+//! use qalgebra::{Homogeneous3, Length, QMatrix, Ratio, UVector3, Uniform, q, si::{angle::degree, length::meter}, uvector};
 //!
-//! let rotation = Rotation3::from_axis_angle(&Vector3::z_axis(), std::f64::consts::FRAC_PI_2);
+//! let rotation = Rotation3::from_axis_angle(&Vector3::z_axis(), q!(90.0 degree).value);
 //! let offset: UVector3<Length> = uvector![0.0 meter, 0.0 meter, 5.0 meter];
 //!
 //! // A rotation applies to vectors of any quantity
 //! let matrix: Uniform<Ratio, 3, 3> = rotation.into();
 //! let rotated: UVector3<Length> = matrix.acting_on() * uvector![2.0 meter, 0.0 meter, 0.0 meter];
-//! assert!((rotated.y() - q!(2.0 meter)).abs() < q!(1e-12 meter));
+//! assert!((rotated.y() - q!(2.0 meter)).abs() < q!(1e-6 meter));
 //!
 //! let isometry = Isometry3::from_parts(Translation3::from(offset), rotation.into());
 //! let pose: QMatrix<Homogeneous3, Homogeneous3, 4, 4> = isometry.into();

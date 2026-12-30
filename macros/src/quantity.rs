@@ -41,11 +41,16 @@ pub fn exponent_tables(max: i8) -> TokenStream {
         let (exponent, n) = (e(n), exponent(n));
         quote!(impl Node for #exponent { #(type #bases<N> = #bases<#n, N>;)* })
     });
+    let counts = (1..=i8::MAX).map(|n| {
+        let (exponent, n) = (e(n), Literal::usize_unsuffixed(n as usize));
+        quote!(impl Exponent for Count<#n> { type E = #exponent; })
+    });
     quote! {
         #(#sums)*
         #(#products)*
         #(#quotients)*
         #(#nodes)*
         impl Node for E<0> { #(type #bases<N> = N;)* }
+        #(#counts)*
     }
 }

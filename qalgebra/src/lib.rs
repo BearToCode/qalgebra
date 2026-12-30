@@ -25,6 +25,7 @@ pub mod scalar;
 pub mod geometry;
 
 pub mod constants;
+pub mod linalg;
 
 pub use qalgebra_macros::{axis, qmatrix, qvector, uvector};
 

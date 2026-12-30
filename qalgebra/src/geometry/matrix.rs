@@ -151,3 +151,9 @@ impl<Rows, Cols, const R: usize, const C: usize> Clone for QMatrix<Rows, Cols, R
     }
 }
 impl<Rows, Cols, const R: usize, const C: usize> Copy for QMatrix<Rows, Cols, R, C> {}
+
+impl<Rows, Cols, const R: usize, const C: usize> PartialEq for QMatrix<Rows, Cols, R, C> {
+    fn eq(&self, other: &Self) -> bool {
+        self.0 == other.0
+    }
+}
