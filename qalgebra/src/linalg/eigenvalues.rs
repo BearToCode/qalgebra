@@ -23,6 +23,7 @@ use crate::{FromBase, QMatrix, Ratio, UVector, Uniform, geometry::axis::arithmet
 
 /// The eigenvalues of the square matrix `a`, complex in general, of the quantity `K` that its
 /// rows are of its columns.
+#[inline]
 pub fn eigenvalues<K, Rows, Cols, const N: usize, const N1: usize>(
     a: &QMatrix<Rows, Cols, N, N>,
 ) -> [Complex<K>; N]
@@ -31,7 +32,7 @@ where
     K: FromBase,
     Const<N>: DimSub<U1, Output = Const<N1>>,
 {
-    let values = a.to_base().complex_eigenvalues();
+    let values = a.0.complex_eigenvalues();
     array::from_fn(|i| Complex::new(K::from_base(values[i].re), K::from_base(values[i].im)))
 }
 
@@ -39,6 +40,7 @@ where
 /// is read: the real eigenvalues, of the quantity `K` that its rows are of its columns, and the
 /// eigenvectors as the orthonormal columns of a matrix, in base units. They are in no particular
 /// order.
+#[inline]
 pub fn symmetric_eigen<K, Rows, Cols, const N: usize, const N1: usize>(
     a: &QMatrix<Rows, Cols, N, N>,
 ) -> (UVector<K, N>, Uniform<Ratio, N, N>)
@@ -46,7 +48,7 @@ where
     Cols: MulBy<K, Output = Rows>,
     Const<N>: DimSub<U1, Output = Const<N1>>,
 {
-    let eigen = a.to_base().symmetric_eigen();
+    let eigen = a.0.symmetric_eigen();
     (
         UVector::from_base(eigen.eigenvalues),
         QMatrix::from_base(eigen.eigenvectors),
@@ -54,6 +56,7 @@ where
 }
 
 /// The singular values of `a`, as many as the smaller of its sizes, in decreasing order.
+#[inline]
 pub fn singular_values<Q, const R: usize, const C: usize, const K: usize, const K1: usize>(
     a: &Uniform<Q, R, C>,
 ) -> UVector<Q, K>
@@ -61,13 +64,14 @@ where
     Const<R>: DimMin<Const<C>, Output = Const<K>>,
     Const<K>: DimSub<U1, Output = Const<K1>>,
 {
-    UVector::from_base(a.to_base().singular_values())
+    UVector::from_base(a.0.singular_values())
 }
 
 /// The singular value decomposition `a = U S Vᵀ`, in its economy size: `U` and `V` with
 /// orthonormal columns, and the singular values on the diagonal of `S` in decreasing order, as
 /// `(U, singular values, V)`.
 #[allow(clippy::type_complexity)]
+#[inline]
 pub fn singular_value_decomposition<
     Q,
     const R: usize,
@@ -81,7 +85,7 @@ where
     Const<R>: DimMin<Const<C>, Output = Const<K>>,
     Const<K>: DimSub<U1, Output = Const<K1>>,
 {
-    let svd = a.to_base().svd(true, true);
+    let svd = a.0.svd(true, true);
     let (u, v_t) = (svd.u.expect("computed"), svd.v_t.expect("computed"));
     (
         QMatrix::from_base(u),
@@ -93,25 +97,27 @@ where
 /// The real Schur decomposition `a = U T Uᵀ` of the square matrix `a`: the orthogonal `U`, and the
 /// quasi-upper triangular `T`, with 2×2 blocks on its diagonal for the pairs of complex conjugate
 /// eigenvalues, as `(U, T)`.
+#[inline]
 pub fn schur<Q, const N: usize, const N1: usize>(
     a: &Uniform<Q, N, N>,
 ) -> (Uniform<Ratio, N, N>, Uniform<Q, N, N>)
 where
     Const<N>: DimSub<U1, Output = Const<N1>>,
 {
-    let (u, t) = a.to_base().schur().unpack();
+    let (u, t) = a.0.schur().unpack();
     (QMatrix::from_base(u), QMatrix::from_base(t))
 }
 
 /// The Hessenberg decomposition `a = P H Pᵀ` of the square matrix `a`: the orthogonal `P`, and
 /// `H` with zeros below its first subdiagonal, as `(P, H)`.
+#[inline]
 pub fn hessenberg<Q, const N: usize, const N1: usize>(
     a: &Uniform<Q, N, N>,
 ) -> (Uniform<Ratio, N, N>, Uniform<Q, N, N>)
 where
     Const<N>: DimSub<U1, Output = Const<N1>>,
 {
-    let (p, h) = a.to_base().hessenberg().unpack();
+    let (p, h) = a.0.hessenberg().unpack();
     (QMatrix::from_base(p), QMatrix::from_base(h))
 }
 
@@ -120,7 +126,7 @@ where
 pub fn quasitriangular_eigenvalues<Q: FromBase, const N: usize>(
     t: &Uniform<Q, N, N>,
 ) -> [Complex<Q>; N] {
-    let t = t.to_base();
+    let t = &t.0;
     let mut values = [Complex::new(0.0, 0.0); N];
     let mut i = 0;
     while i < N {

@@ -89,3 +89,25 @@ fn uniform_vectors_are_indexed_by_row() {
     x[1] += q!(3.0 meter);
     assert_eq!(x, uvector![1.0 meter, 5.0 meter]);
 }
+
+#[test]
+#[allow(clippy::op_ref)] // Borrowing is what it tests
+fn borrowed_operands_give_the_same_results() {
+    let (a, step) = (lengths(), q!(2.0 second));
+    let doubled = a + a;
+    assert_eq!([&a + &a, &a + a, a + &a], [doubled; 3]);
+    assert_eq!([&doubled - &a, &doubled - a, doubled - &a], [a; 3]);
+    assert_eq!([&a * 2.0, 2.0 * &a, -&(a * -2.0)], [doubled; 3]);
+    assert_eq!(&doubled / 2.0, a);
+    assert_eq!([&a * step, step * &a], [a * step; 2]);
+    assert_eq!(&a / step, a / step);
+    assert_eq!([&a * &a, &a * a, a * &a], [a * a; 3]);
+
+    let (f, x) = (transition(), qvector![1.0 meter, 3.0 meter_per_second]);
+    assert_eq!([&f * &x, &f * x, f * &x], [f * x; 3]);
+
+    let mut sum = a;
+    sum += &doubled;
+    sum -= &a;
+    assert_eq!(sum, doubled);
+}

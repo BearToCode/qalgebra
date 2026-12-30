@@ -60,3 +60,10 @@ fn uniform_vectors_have_a_single_quantity() {
     let x: UVector<Ratio, 3> = uvector![1.0, 0, 0.5];
     assert_eq!(x.to_base(), Vector3::new(1.0, 0.0, 0.5));
 }
+
+#[test]
+fn entries_can_use_variables_of_any_name() {
+    let matrix = q!(2.0 second);
+    let a = qmatrix![Motion, Motion; 1.0, matrix; 0, 1.0];
+    assert_eq!(a.at::<0, 1>(), matrix);
+}

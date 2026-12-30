@@ -1,7 +1,7 @@
 use nalgebra::Matrix2;
 use qalgebra::{
-    AngularMomentum, AngularVelocity, Frequency, Length, MomentOfInertia, QMatrix, Time, Torque,
-    UVector, Uniform, Velocity, q, qmatrix,
+    AngularMomentum, AngularVelocity, Frequency, Length, MomentOfInertia, QMatrix, Scalar, Time,
+    Torque, UVector, Uniform, Velocity, q, qmatrix,
     si::{
         angular_momentum::kilogram_square_meter_per_second, angular_velocity::radian_per_second,
         force::newton, frequency::hertz, length::meter, moment_of_inertia::kilogram_square_meter,
@@ -43,6 +43,20 @@ fn entries_have_the_quantity_of_their_row_and_column() {
     let rate: Frequency = a.at::<1, 0>();
     assert_eq!((step, rate), (q!(2.0 second), q!(3.0 hertz)));
     assert_eq!(a.to_base(), Matrix2::new(0.0, 2.0, 3.0, 0.0));
+}
+
+#[test]
+fn entries_are_set_in_place() {
+    let mut a = QMatrix::<Motion, Motion, 2, 2>::zeros();
+    a.set::<0, 1>(q!(2.0 second));
+    assert_eq!(*a.as_base(), Matrix2::new(0.0, 2.0, 0.0, 0.0));
+}
+
+#[test]
+fn matrices_are_laid_out_as_their_base_values() {
+    type Matrix = QMatrix<Motion, Motion, 2, 2>;
+    assert_eq!(size_of::<Matrix>(), size_of::<Matrix2<Scalar>>());
+    assert_eq!(align_of::<Matrix>(), align_of::<Matrix2<Scalar>>());
 }
 
 #[test]

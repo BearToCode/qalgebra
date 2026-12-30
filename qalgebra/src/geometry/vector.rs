@@ -1,4 +1,4 @@
-use nalgebra::SMatrix;
+use nalgebra::{SMatrix, SVector};
 
 use crate::{
     geometry::{
@@ -21,12 +21,13 @@ pub type UVector<Q, const N: usize> = QVector<Same<Q>, N>;
 impl<A, const N: usize> QVector<A, N> {
     /// The entry `I`. Unlike `at::<I, 0>`, it is the very quantity of the axis, keeping the
     /// kind (e.g. of angles) that dividing would drop.
+    #[inline]
     pub fn get<const I: usize>(&self) -> <A as At<I>>::Q
     where
         A: At<I>,
         <A as At<I>>::Q: FromBase,
     {
-        <A as At<I>>::Q::from_base(self.to_base()[I])
+        <A as At<I>>::Q::from_base(self.0[I])
     }
 }
 
@@ -36,6 +37,7 @@ pub mod named {
     use crate::scalar::Scalar;
 
     /// The dimensionless vector whose entry `i` is one, and the others zero.
+    #[inline]
     const fn unit<const N: usize>(i: usize) -> UVector<Ratio, N> {
         let mut column: [Scalar; N] = [0.0; N];
         column[i] = 1.0;
@@ -63,12 +65,14 @@ pub mod named {
                 /// The axis cannot be told from the entries, so it is written as in
                 /// `QVector3::<(Length, Velocity, Time)>::new(x, v, t)`, or as
                 /// `UVector3::<Length>::new(x, y, z)`.
+                #[inline]
                 pub fn new($($value: <X as At<$i>>::Q),+) -> Self {
                     Self::from_base(SMatrix::from_column_slice(&[$($value.to_base()),+]))
                 }
 
                 $(
                     #[doc = concat!("The entry ", $i, ".")]
+                    #[inline]
                     pub fn $value(&self) -> <X as At<$i>>::Q {
                         self.get::<$i>()
                     }
@@ -129,9 +133,9 @@ pub mod conversions {
 
     /// From fixed size arrays.
     impl<Q: ToBase, const N: usize> From<[Q; N]> for UVector<Q, N> {
+        #[inline]
         fn from(entries: [Q; N]) -> Self {
-            let entries = entries.map(Q::to_base);
-            Self::from_base(SMatrix::from_fn(|i, _| entries[i]))
+            Self::from_base(SVector::from(entries.map(Q::to_base)))
         }
     }
 
@@ -139,6 +143,7 @@ pub mod conversions {
     macro_rules! from_tuple {
         ($n:literal: $($q:ident $value:ident $i:literal),+) => {
             impl<$($q: ToBase),+> From<($($q,)+)> for QVector<($($q,)+), $n> {
+                #[inline]
                 fn from(($($value,)+): ($($q,)+)) -> Self {
                     Self::from_base(SMatrix::from_column_slice(&[$($value.to_base()),+]))
                 }
@@ -160,6 +165,7 @@ pub mod conversions {
     macro_rules! from_qvector {
         ($n:literal: $($q:ident $value:ident $i:literal),+) => {
             impl<Q> From<QVector<($(same!($q, Q),)+), $n>> for UVector<Q, $n> {
+                #[inline]
                 fn from(vector: QVector<($(same!($q, Q),)+), $n>) -> Self {
                     Self::from_base(vector.to_base())
                 }
@@ -173,12 +179,14 @@ pub mod conversions {
     /// are different types, since the products of the first are those of any two quantities, but the
     /// same numbers.
     impl<Q, const N: usize> From<Uniform<Q, N, 1>> for UVector<Q, N> {
+        #[inline]
         fn from(column: Uniform<Q, N, 1>) -> Self {
             Self::from_base(column.to_base())
         }
     }
 
     impl<Q, const N: usize> From<UVector<Q, N>> for Uniform<Q, N, 1> {
+        #[inline]
         fn from(vector: UVector<Q, N>) -> Self {
             Self::from_base(vector.to_base())
         }

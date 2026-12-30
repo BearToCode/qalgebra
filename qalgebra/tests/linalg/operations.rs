@@ -1,7 +1,7 @@
 use nalgebra::Matrix2;
 use qalgebra::{
-    Area, Length, QMatrix, Ratio, SpecificAngularMomentum, Time, UVector3, UVector4, Uniform,
-    Velocity,
+    Area, Length, QMatrix, Ratio, Scalar, SpecificAngularMomentum, Time, UVector3, UVector4,
+    Uniform, Velocity,
     linalg::{
         cross, dot, hamilton_product, kronecker_product, matrix_exponential, matrix_power,
         transpose,
@@ -45,6 +45,9 @@ fn transposing_twice_gives_the_same_type_back() {
 fn powers_repeat_the_matrix() {
     let steps = |n| matrix_power(&transition(), n).unwrap().to_base();
     assert_eq!(steps(0), Matrix2::identity());
+    for n in 1..=12 {
+        assert_eq!(steps(n), Matrix2::new(1.0, n as Scalar, 0.0, 1.0));
+    }
     assert_eq!(steps(5), Matrix2::new(1.0, 5.0, 0.0, 1.0));
     assert_eq!(steps(-2), Matrix2::new(1.0, -2.0, 0.0, 1.0));
 }

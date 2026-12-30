@@ -163,6 +163,9 @@ fn expand_general(rows: &Type, cols: &Type, entries: &[Vec<Entry>]) -> TokenStre
         Literal::usize_unsuffixed(entries.len()),
         Literal::usize_unsuffixed(entries[0].len()),
     );
+    // Not visible to the expressions of the entries
+    let matrix = Ident::new("matrix", Span::mixed_site());
+    let matrix = &matrix;
     let writes = entries.iter().enumerate().flat_map(|(i, row)| {
         row.iter().enumerate().filter_map(move |(j, entry)| {
             let (i, j) = (Literal::usize_unsuffixed(i), Literal::usize_unsuffixed(j));
@@ -172,10 +175,16 @@ fn expand_general(rows: &Type, cols: &Type, entries: &[Vec<Entry>]) -> TokenStre
                 // Lets a plain number stand for a dimensionless entry
                 Entry::Value(value) => quote!(::core::convert::Into::into(#value)),
             };
-            Some(quote!(.with::<#i, #j>(#value)))
+            Some(quote!(#matrix.set::<#i, #j>(#value);))
         })
     });
-    quote!(::qalgebra::geometry::matrix::QMatrix::<#rows, #cols, #r, #c>::zeros() #(#writes)*)
+    // In place, since moving the matrix for each entry is not always optimized out
+    quote!({
+        #[allow(unused_mut)]
+        let mut #matrix = ::qalgebra::geometry::matrix::QMatrix::<#rows, #cols, #r, #c>::zeros();
+        #(#writes)*
+        #matrix
+    })
 }
 
 /// The input of `qvector!` and `uvector!`: its entries, as `1.0 meter, 3.0 meter_per_second`.

@@ -33,6 +33,18 @@ fn units_can_have_an_offset() {
 }
 
 #[test]
+fn units_without_an_offset_keep_the_sign_of_zero() {
+    // Which adding an offset of zero would lose, at the cost of an addition
+    assert!(q!(-0.0 kilometer).is_sign_negative());
+}
+
+#[test]
+fn quantities_are_laid_out_as_plain_numbers() {
+    assert_eq!(size_of::<Length>(), size_of::<Scalar>());
+    assert_eq!(align_of::<Length>(), align_of::<Scalar>());
+}
+
+#[test]
 fn base_values_make_quantities_and_back() {
     /// As generic code does, which knows only the traits.
     fn round_trip<T: FromBase + ToBase>(value: Scalar) -> Scalar {

@@ -28,15 +28,25 @@ pub type Uniform<Q, const R: usize, const C: usize> = QMatrix<Same<Q>, Free, R, 
 
 impl<Rows, Cols, const R: usize, const C: usize> QMatrix<Rows, Cols, R, C> {
     /// Build from raw values in base SI units.
+    #[inline]
     pub const fn from_base(m: SMatrix<Scalar, R, C>) -> Self {
         Self(m, PhantomData)
     }
 
     /// Raw values in base SI units.
+    #[inline]
     pub const fn to_base(&self) -> SMatrix<Scalar, R, C> {
         self.0
     }
 
+    /// Raw values in base SI units, borrowed: unlike [`to_base`](Self::to_base), it does not copy
+    /// them.
+    #[inline]
+    pub const fn as_base(&self) -> &SMatrix<Scalar, R, C> {
+        &self.0
+    }
+
+    #[inline]
     pub fn zeros() -> Self {
         Self::from_base(SMatrix::zeros())
     }
@@ -44,6 +54,7 @@ impl<Rows, Cols, const R: usize, const C: usize> QMatrix<Rows, Cols, R, C> {
 
 impl<Q: ToBase, const R: usize, const C: usize> Uniform<Q, R, C> {
     /// Build from rows of quantities, as `qmatrix!` does with a single quantity.
+    #[inline]
     pub fn from_rows(rows: [[Q; C]; R]) -> Self {
         let rows = rows.map(|row| row.map(Q::to_base));
         Self::from_base(SMatrix::from_fn(|i, j| rows[i][j]))
@@ -81,6 +92,7 @@ impl<Q, const R: usize, const C: usize> Uniform<Q, R, C> {
     /// let momentum: UVector<AngularMomentum, 2> = inertia.acting_on() * omega;
     /// assert_eq!(momentum[1], q!(8.0 kilogram_square_meter_per_second));
     /// ```
+    #[inline]
     pub fn acting_on<X>(&self) -> QMatrix<Same<Product<Q, X>>, Same<X>, R, C>
     where
         Q: MulBy<X>,
@@ -116,6 +128,7 @@ impl<Q: FromBase, Cols, const R: usize, const C: usize> QMatrix<Same<Q>, Cols, R
     /// let lengths = uvector![1.0 meter, 2.0 meter];
     /// let times: UVector<Time, 2> = lengths.convert();
     /// ```
+    #[inline]
     pub fn convert<P: From<Q> + ToBase>(&self) -> QMatrix<Same<P>, Cols, R, C> {
         QMatrix::from_base(self.0.map(|value| P::from(Q::from_base(value)).to_base()))
     }
@@ -123,6 +136,7 @@ impl<Q: FromBase, Cols, const R: usize, const C: usize> QMatrix<Same<Q>, Cols, R
 
 impl<Rows: Axis<R>, Cols: Axis<C>, const R: usize, const C: usize> QMatrix<Rows, Cols, R, C> {
     /// The entry `(I, J)`.
+    #[inline]
     pub fn at<const I: usize, const J: usize>(&self) -> <Rows as Entry<Cols, I, J>>::Q
     where
         Rows: Entry<Cols, I, J>,
@@ -132,6 +146,7 @@ impl<Rows: Axis<R>, Cols: Axis<C>, const R: usize, const C: usize> QMatrix<Rows,
     }
 
     /// This matrix, with the entry `(I, J)` set.
+    #[inline]
     pub fn with<const I: usize, const J: usize>(
         mut self,
         entry: <Rows as Entry<Cols, I, J>>::Q,
@@ -140,12 +155,23 @@ impl<Rows: Axis<R>, Cols: Axis<C>, const R: usize, const C: usize> QMatrix<Rows,
         Rows: Entry<Cols, I, J>,
         <Rows as Entry<Cols, I, J>>::Q: ToBase,
     {
-        self.0[(I, J)] = entry.to_base();
+        self.set::<I, J>(entry);
         self
+    }
+
+    /// Sets the entry `(I, J)` in place.
+    #[inline]
+    pub fn set<const I: usize, const J: usize>(&mut self, entry: <Rows as Entry<Cols, I, J>>::Q)
+    where
+        Rows: Entry<Cols, I, J>,
+        <Rows as Entry<Cols, I, J>>::Q: ToBase,
+    {
+        self.0[(I, J)] = entry.to_base();
     }
 }
 
 impl<Rows, Cols, const R: usize, const C: usize> Clone for QMatrix<Rows, Cols, R, C> {
+    #[inline]
     fn clone(&self) -> Self {
         *self
     }
@@ -153,6 +179,7 @@ impl<Rows, Cols, const R: usize, const C: usize> Clone for QMatrix<Rows, Cols, R
 impl<Rows, Cols, const R: usize, const C: usize> Copy for QMatrix<Rows, Cols, R, C> {}
 
 impl<Rows, Cols, const R: usize, const C: usize> PartialEq for QMatrix<Rows, Cols, R, C> {
+    #[inline]
     fn eq(&self, other: &Self) -> bool {
         self.0 == other.0
     }

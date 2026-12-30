@@ -11,7 +11,7 @@ use crate::QMatrix;
 pub fn bandwidth<Rows, Cols, const R: usize, const C: usize>(
     m: &QMatrix<Rows, Cols, R, C>,
 ) -> (usize, usize) {
-    let m = m.to_base();
+    let m = &m.0;
     let (mut lower, mut upper) = (0, 0);
     for ((i, j), &value) in (0..C)
         .flat_map(|j| (0..R).map(move |i| (i, j)))
@@ -27,11 +27,12 @@ pub fn bandwidth<Rows, Cols, const R: usize, const C: usize>(
 
 /// The entries of `m` on and below its `k`-th diagonal, and zeros above: the diagonal is `k = 0`,
 /// those above it positive, and those below negative.
+#[inline]
 pub fn lower_triangle<Rows, Cols, const R: usize, const C: usize>(
     m: &QMatrix<Rows, Cols, R, C>,
     k: isize,
 ) -> QMatrix<Rows, Cols, R, C> {
-    let m = m.to_base();
+    let m = &m.0;
     QMatrix::from_base(SMatrix::from_fn(|i, j| {
         if j as isize - i as isize <= k {
             m[(i, j)]
@@ -43,11 +44,12 @@ pub fn lower_triangle<Rows, Cols, const R: usize, const C: usize>(
 
 /// The entries of `m` on and above its `k`-th diagonal, and zeros below: the diagonal is `k = 0`,
 /// those above it positive, and those below negative.
+#[inline]
 pub fn upper_triangle<Rows, Cols, const R: usize, const C: usize>(
     m: &QMatrix<Rows, Cols, R, C>,
     k: isize,
 ) -> QMatrix<Rows, Cols, R, C> {
-    let m = m.to_base();
+    let m = &m.0;
     QMatrix::from_base(SMatrix::from_fn(|i, j| {
         if j as isize - i as isize >= k {
             m[(i, j)]
@@ -59,6 +61,7 @@ pub fn upper_triangle<Rows, Cols, const R: usize, const C: usize>(
 
 /// Whether all the nonzero entries of `m` are within `lower` diagonals below the diagonal and
 /// `upper` above it.
+#[inline]
 pub fn is_banded<Rows, Cols, const R: usize, const C: usize>(
     m: &QMatrix<Rows, Cols, R, C>,
     lower: usize,
@@ -69,6 +72,7 @@ pub fn is_banded<Rows, Cols, const R: usize, const C: usize>(
 }
 
 /// Whether all the entries of `m` off its diagonal are zero.
+#[inline]
 pub fn is_diagonal<Rows, Cols, const R: usize, const C: usize>(
     m: &QMatrix<Rows, Cols, R, C>,
 ) -> bool {
@@ -76,6 +80,7 @@ pub fn is_diagonal<Rows, Cols, const R: usize, const C: usize>(
 }
 
 /// Whether all the entries of `m` above its diagonal are zero.
+#[inline]
 pub fn is_lower_triangular<Rows, Cols, const R: usize, const C: usize>(
     m: &QMatrix<Rows, Cols, R, C>,
 ) -> bool {
@@ -83,6 +88,7 @@ pub fn is_lower_triangular<Rows, Cols, const R: usize, const C: usize>(
 }
 
 /// Whether all the entries of `m` below its diagonal are zero.
+#[inline]
 pub fn is_upper_triangular<Rows, Cols, const R: usize, const C: usize>(
     m: &QMatrix<Rows, Cols, R, C>,
 ) -> bool {
@@ -90,14 +96,16 @@ pub fn is_upper_triangular<Rows, Cols, const R: usize, const C: usize>(
 }
 
 /// Whether the square matrix `m` equals its transpose, in base units.
+#[inline]
 pub fn is_symmetric<Rows, Cols, const N: usize>(m: &QMatrix<Rows, Cols, N, N>) -> bool {
-    let m = m.to_base();
-    m == m.transpose()
+    let m = &m.0;
+    *m == m.transpose()
 }
 
 /// Whether the square matrix `m` equals the opposite of its transpose, in base units, so that its
 /// diagonal is zero.
+#[inline]
 pub fn is_skew_symmetric<Rows, Cols, const N: usize>(m: &QMatrix<Rows, Cols, N, N>) -> bool {
-    let m = m.to_base();
-    m == -m.transpose()
+    let m = &m.0;
+    *m == -m.transpose()
 }

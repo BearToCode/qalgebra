@@ -50,6 +50,7 @@ use crate::{QMatrix, Scalar};
 
 /// Solves `a x = b` for a square `a`, by an LU decomposition with partial pivoting: `None` if `a`
 /// is singular.
+#[inline]
 pub fn solve<Rows, Cols, B, const N: usize, const L: usize>(
     a: &QMatrix<Rows, Cols, N, N>,
     b: &QMatrix<Rows, B, N, L>,
@@ -57,10 +58,13 @@ pub fn solve<Rows, Cols, B, const N: usize, const L: usize>(
 where
     Const<N>: DimMin<Const<N>, Output = Const<N>>,
 {
-    a.to_base().lu().solve(&b.to_base()).map(QMatrix::from_base)
+    let mut x = b.0;
+    let solved = a.0.lu().solve_mut(&mut x);
+    solved.then_some(QMatrix::from_base(x))
 }
 
 /// Solves `x a = b` for a square `a`, as `aᵀ xᵀ = bᵀ`: `None` if `a` is singular.
+#[inline]
 pub fn solve_right<Rows, Cols, M, const N: usize, const L: usize>(
     a: &QMatrix<Rows, Cols, N, N>,
     b: &QMatrix<M, Cols, L, N>,
@@ -68,22 +72,20 @@ pub fn solve_right<Rows, Cols, M, const N: usize, const L: usize>(
 where
     Const<N>: DimMin<Const<N>, Output = Const<N>>,
 {
-    let transposed = a
-        .to_base()
-        .transpose()
-        .lu()
-        .solve(&b.to_base().transpose())?;
-    Some(QMatrix::from_base(transposed.transpose()))
+    let mut x = b.0.transpose();
+    let solved = a.0.transpose().lu().solve_mut(&mut x);
+    solved.then(|| QMatrix::from_base(x.transpose()))
 }
 
 /// Solves `a x = b` for a symmetric positive definite `a`, by a Cholesky decomposition, the
 /// cheapest one: its upper triangle is not read, and the result is `None` if it is not positive
 /// definite.
+#[inline]
 pub fn solve_positive_definite<Rows, Cols, B, const N: usize, const L: usize>(
     a: &QMatrix<Rows, Cols, N, N>,
     b: &QMatrix<Rows, B, N, L>,
 ) -> Option<QMatrix<Cols, B, N, L>> {
-    let x = a.to_base().cholesky()?.solve(&b.to_base());
+    let x = a.0.cholesky()?.solve(&b.0);
     Some(QMatrix::from_base(x))
 }
 
@@ -98,15 +100,15 @@ pub enum Triangle {
 
 /// Solves `a x = b` for a triangular `a`, by substitution, reading only its `triangle`: `None` if
 /// a diagonal entry is zero.
+#[inline]
 pub fn solve_triangular<Rows, Cols, B, const N: usize, const L: usize>(
     a: &QMatrix<Rows, Cols, N, N>,
     b: &QMatrix<Rows, B, N, L>,
     triangle: Triangle,
 ) -> Option<QMatrix<Cols, B, N, L>> {
-    let (a, b) = (a.to_base(), b.to_base());
     let x = match triangle {
-        Triangle::Lower => a.solve_lower_triangular(&b),
-        Triangle::Upper => a.solve_upper_triangular(&b),
+        Triangle::Lower => a.0.solve_lower_triangular(&b.0),
+        Triangle::Upper => a.0.solve_upper_triangular(&b.0),
     }?;
     Some(QMatrix::from_base(x))
 }
@@ -114,6 +116,7 @@ pub fn solve_triangular<Rows, Cols, B, const N: usize, const L: usize>(
 /// The least-squares solution of `a x = b`, with at least as many equations as unknowns, by a QR
 /// decomposition: the `x` that minimizes the norm of `a x - b`, `None` if the columns of `a` are
 /// dependent.
+#[inline]
 pub fn least_squares<Rows, Cols, B, const R: usize, const C: usize, const L: usize>(
     a: &QMatrix<Rows, Cols, R, C>,
     b: &QMatrix<Rows, B, R, L>,
@@ -122,10 +125,12 @@ where
     Const<R>: DimMin<Const<C>, Output = Const<C>>,
 {
     // a = QR, so a x = b becomes R x = Qᵀ b, of which only the first C rows are not zero
-    let qr = a.to_base().qr();
-    let mut rhs = b.to_base();
+    let qr = a.0.qr();
+    let mut rhs = b.0;
     qr.q_tr_mul(&mut rhs);
-    let x = qr.r().solve_upper_triangular(&rhs.fixed_rows::<C>(0))?;
+    let x = qr
+        .unpack_r()
+        .solve_upper_triangular(&rhs.fixed_rows::<C>(0))?;
     Some(QMatrix::from_base(x))
 }
 
@@ -137,6 +142,7 @@ pub(super) fn tolerance(largest: Scalar, rows: usize, columns: usize) -> Scalar 
 /// The minimum-norm least-squares solution of `a x = b`, of any shape and rank: of the `x` that
 /// minimize the norm of `a x - b`, the one of the smallest norm, by the singular value
 /// decomposition. Singular values below `max(R, C) ε σ₁` count as zero.
+#[inline]
 pub fn minimum_norm_least_squares<
     Rows,
     Cols,
@@ -154,25 +160,27 @@ where
     Const<R>: DimMin<Const<C>, Output = Const<K>>,
     Const<K>: DimSub<U1, Output = Const<K1>>,
 {
-    let svd = a.to_base().svd(true, true);
+    let svd = a.0.svd_unordered(true, true);
     let threshold = tolerance(svd.singular_values.max(), R, C);
     let x = svd
-        .solve(&b.to_base(), threshold)
+        .solve(&b.0, threshold)
         .expect("The SVD was computed with its vectors");
     QMatrix::from_base(x)
 }
 
 /// The inverse of the square matrix `a`, mapping its rows back to its columns: `None` if it is
 /// singular.
+#[inline]
 pub fn inverse<Rows, Cols, const N: usize>(
     a: &QMatrix<Rows, Cols, N, N>,
 ) -> Option<QMatrix<Cols, Rows, N, N>> {
-    a.to_base().try_inverse().map(QMatrix::from_base)
+    a.0.try_inverse().map(QMatrix::from_base)
 }
 
 /// The Moore-Penrose pseudoinverse of `a`, of any shape and rank, by the singular value
 /// decomposition: `pseudo_inverse(a) * b` is the minimum-norm least-squares solution of
 /// `a x = b`. Singular values below `max(R, C) ε σ₁` count as zero.
+#[inline]
 pub fn pseudo_inverse<Rows, Cols, const R: usize, const C: usize, const K: usize, const K1: usize>(
     a: &QMatrix<Rows, Cols, R, C>,
 ) -> QMatrix<Cols, Rows, C, R>
@@ -180,7 +188,7 @@ where
     Const<R>: DimMin<Const<C>, Output = Const<K>>,
     Const<K>: DimSub<U1, Output = Const<K1>>,
 {
-    let svd = a.to_base().svd(true, true);
+    let svd = a.0.svd_unordered(true, true);
     let threshold = tolerance(svd.singular_values.max(), R, C);
     let inverse = svd
         .pseudo_inverse(threshold)

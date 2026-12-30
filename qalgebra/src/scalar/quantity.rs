@@ -59,12 +59,14 @@ pub trait ToBase {
 }
 
 impl<D, K> FromBase for Q<D, K> {
+    #[inline]
     fn from_base(si: Scalar) -> Self {
         Self::from_base(si)
     }
 }
 
 impl<D, K> ToBase for Q<D, K> {
+    #[inline]
     fn to_base(self) -> Scalar {
         self.value
     }
@@ -85,7 +87,13 @@ impl<D, K> Q<D, K> {
     /// The quantity of `value` in the unit `U`.
     #[inline]
     pub const fn new<U: Unit<Q = Self>>(value: Scalar) -> Self {
-        Self::from_base((value + U::CONSTANT) * U::COEFFICIENT)
+        // Adding zero is not a no-op, as it turns `-0.0` into `0.0`, so the compiler would keep it
+        let value = if U::CONSTANT == 0.0 {
+            value
+        } else {
+            value + U::CONSTANT
+        };
+        Self::from_base(value * U::COEFFICIENT)
     }
 
     /// The value in the unit `U`.

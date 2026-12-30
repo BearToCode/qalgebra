@@ -1,6 +1,6 @@
 //! Implementation of [`Debug`] for [`Q`].
 
-use std::fmt;
+use std::fmt::{self, Write};
 
 use crate::{
     Q,
@@ -33,34 +33,45 @@ impl BaseUnit {
 /// `1/(m·s)`, and nothing for a plain number.
 impl fmt::Display for BaseUnit {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let factors = |sign: i32| -> Vec<String> {
-            (BaseUnit::SYMBOLS.iter().zip(self.0))
-                .filter(|(_, exponent)| exponent.signum() == sign)
-                .map(|(symbol, exponent)| match exponent.abs() {
-                    1 => symbol.to_string(),
-                    n => format!("{symbol}{}", superscript(n)),
-                })
-                .collect()
-        };
-        let (numerator, denominator) = (factors(1).join("·"), factors(-1));
-        let numerator = if numerator.is_empty() && !denominator.is_empty() {
-            "1"
-        } else {
-            &numerator
-        };
-        match denominator.len() {
-            0 => write!(f, "{numerator}"),
-            1 => write!(f, "{numerator}/{}", denominator[0]),
-            _ => write!(f, "{numerator}/({})", denominator.join("·")),
+        let count = |sign: i32| self.0.iter().filter(|e| e.signum() == sign).count();
+        match (count(1), count(-1)) {
+            (_, 0) => self.write_factors(f, 1),
+            (numerator, denominator) => {
+                match numerator {
+                    0 => f.write_str("1")?,
+                    _ => self.write_factors(f, 1)?,
+                }
+                f.write_str(if denominator > 1 { "/(" } else { "/" })?;
+                self.write_factors(f, -1)?;
+                f.write_str(if denominator > 1 { ")" } else { "" })
+            }
         }
     }
 }
 
-fn superscript(n: i32) -> String {
+impl BaseUnit {
+    /// Writes the product of the base units whose exponent has the given `sign`, without it.
+    fn write_factors(&self, f: &mut fmt::Formatter<'_>, sign: i32) -> fmt::Result {
+        let factors = (Self::SYMBOLS.iter().zip(self.0)).filter(|(_, e)| e.signum() == sign);
+        for (i, (symbol, exponent)) in factors.enumerate() {
+            if i > 0 {
+                f.write_str("·")?;
+            }
+            f.write_str(symbol)?;
+            if exponent.abs() != 1 {
+                write_superscript(f, exponent.unsigned_abs())?;
+            }
+        }
+        Ok(())
+    }
+}
+
+fn write_superscript(f: &mut fmt::Formatter<'_>, n: u32) -> fmt::Result {
     const DIGITS: [char; 10] = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
-    (n.to_string().chars())
-        .map(|digit| DIGITS[digit.to_digit(10).unwrap() as usize])
-        .collect()
+    if n >= 10 {
+        write_superscript(f, n / 10)?;
+    }
+    f.write_char(DIGITS[(n % 10) as usize])
 }
 
 /// A quantity, or a plain number, of a known unit.
@@ -81,8 +92,8 @@ impl<D: Dimension, K> fmt::Debug for Q<D, K> {
     #[inline]
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         self.value.fmt(f)?;
-        let unit = BaseUnit::of::<D>().to_string();
-        if !unit.is_empty() {
+        let unit = BaseUnit::of::<D>();
+        if unit != BaseUnit::default() {
             write!(f, " {unit}")?;
         }
         Ok(())

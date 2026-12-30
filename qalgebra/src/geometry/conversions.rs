@@ -57,24 +57,28 @@ pub type Homogeneous3 = (Length, Length, Length, Ratio);
 // Matrices and vectors
 
 impl<const R: usize, const C: usize> From<SMatrix<Scalar, R, C>> for Uniform<Ratio, R, C> {
+    #[inline]
     fn from(value: SMatrix<Scalar, R, C>) -> Self {
         Self::from_base(value)
     }
 }
 
 impl<const R: usize, const C: usize> From<Uniform<Ratio, R, C>> for SMatrix<Scalar, R, C> {
+    #[inline]
     fn from(value: Uniform<Ratio, R, C>) -> Self {
         value.to_base()
     }
 }
 
 impl<const N: usize> From<SVector<Scalar, N>> for UVector<Ratio, N> {
+    #[inline]
     fn from(value: SVector<Scalar, N>) -> Self {
         Self::from_base(value)
     }
 }
 
 impl<const N: usize> From<UVector<Ratio, N>> for SVector<Scalar, N> {
+    #[inline]
     fn from(value: UVector<Ratio, N>) -> Self {
         value.to_base()
     }
@@ -82,6 +86,7 @@ impl<const N: usize> From<UVector<Ratio, N>> for SVector<Scalar, N> {
 
 /// A direction, such as the axis of a rotation.
 impl<const N: usize> From<Unit<SVector<Scalar, N>>> for UVector<Ratio, N> {
+    #[inline]
     fn from(value: Unit<SVector<Scalar, N>>) -> Self {
         Self::from_base(value.into_inner())
     }
@@ -90,36 +95,42 @@ impl<const N: usize> From<Unit<SVector<Scalar, N>>> for UVector<Ratio, N> {
 // Points, translations and scales
 
 impl<const D: usize> From<Point<Scalar, D>> for UVector<Length, D> {
+    #[inline]
     fn from(value: Point<Scalar, D>) -> Self {
         Self::from_base(value.coords)
     }
 }
 
 impl<const D: usize> From<UVector<Length, D>> for Point<Scalar, D> {
+    #[inline]
     fn from(value: UVector<Length, D>) -> Self {
         Self::from(value.to_base())
     }
 }
 
 impl<const D: usize> From<Translation<Scalar, D>> for UVector<Length, D> {
+    #[inline]
     fn from(value: Translation<Scalar, D>) -> Self {
         Self::from_base(value.vector)
     }
 }
 
 impl<const D: usize> From<UVector<Length, D>> for Translation<Scalar, D> {
+    #[inline]
     fn from(value: UVector<Length, D>) -> Self {
         Self::from(value.to_base())
     }
 }
 
 impl<const D: usize> From<Scale<Scalar, D>> for UVector<Ratio, D> {
+    #[inline]
     fn from(value: Scale<Scalar, D>) -> Self {
         Self::from_base(value.vector)
     }
 }
 
 impl<const D: usize> From<UVector<Ratio, D>> for Scale<Scalar, D> {
+    #[inline]
     fn from(value: UVector<Ratio, D>) -> Self {
         Self::from(value.to_base())
     }
@@ -128,12 +139,14 @@ impl<const D: usize> From<UVector<Ratio, D>> for Scale<Scalar, D> {
 // Quaternions, whose coordinates are in the order x, y, z, w
 
 impl From<Quaternion<Scalar>> for UVector4<Ratio> {
+    #[inline]
     fn from(value: Quaternion<Scalar>) -> Self {
         Self::from_base(value.coords)
     }
 }
 
 impl From<UVector4<Ratio>> for Quaternion<Scalar> {
+    #[inline]
     fn from(value: UVector4<Ratio>) -> Self {
         Quaternion {
             coords: value.to_base(),
@@ -142,6 +155,7 @@ impl From<UVector4<Ratio>> for Quaternion<Scalar> {
 }
 
 impl From<UnitQuaternion<Scalar>> for UVector4<Ratio> {
+    #[inline]
     fn from(value: UnitQuaternion<Scalar>) -> Self {
         value.into_inner().into()
     }
@@ -150,18 +164,21 @@ impl From<UnitQuaternion<Scalar>> for UVector4<Ratio> {
 // Rotations
 
 impl<const D: usize> From<Rotation<Scalar, D>> for Uniform<Ratio, D, D> {
+    #[inline]
     fn from(value: Rotation<Scalar, D>) -> Self {
         Self::from_base(value.into_inner())
     }
 }
 
 impl From<UnitQuaternion<Scalar>> for Uniform<Ratio, 3, 3> {
+    #[inline]
     fn from(value: UnitQuaternion<Scalar>) -> Self {
         value.to_rotation_matrix().into()
     }
 }
 
 impl From<UnitComplex<Scalar>> for Uniform<Ratio, 2, 2> {
+    #[inline]
     fn from(value: UnitComplex<Scalar>) -> Self {
         value.to_rotation_matrix().into()
     }
@@ -169,12 +186,14 @@ impl From<UnitComplex<Scalar>> for Uniform<Ratio, 2, 2> {
 
 /// The angle of the rotation, between minus half a turn and half a turn.
 impl From<Rotation2<Scalar>> for Angle {
+    #[inline]
     fn from(value: Rotation2<Scalar>) -> Self {
         Self::from_base(value.angle())
     }
 }
 
 impl From<Angle> for Rotation2<Scalar> {
+    #[inline]
     fn from(value: Angle) -> Self {
         Self::new(value.value)
     }
@@ -182,12 +201,14 @@ impl From<Angle> for Rotation2<Scalar> {
 
 /// The angle of the rotation, between minus half a turn and half a turn.
 impl From<UnitComplex<Scalar>> for Angle {
+    #[inline]
     fn from(value: UnitComplex<Scalar>) -> Self {
         Self::from_base(value.angle())
     }
 }
 
 impl From<Angle> for UnitComplex<Scalar> {
+    #[inline]
     fn from(value: Angle) -> Self {
         Self::new(value.value)
     }
@@ -200,6 +221,7 @@ impl From<Angle> for UnitComplex<Scalar> {
 macro_rules! homogeneous {
     ($axis:ident, $d:literal, $n:literal, $point:ident; $($transformation:ident),+) => {
         impl From<$point<Scalar>> for QVector<$axis, $n> {
+            #[inline]
             fn from(value: $point<Scalar>) -> Self {
                 Self::from_base(value.to_homogeneous())
             }
@@ -207,6 +229,7 @@ macro_rules! homogeneous {
 
         $(
             impl From<$transformation<Scalar>> for QMatrix<$axis, $axis, $n, $n> {
+                #[inline]
                 fn from(value: $transformation<Scalar>) -> Self {
                     Self::from_base(value.to_homogeneous())
                 }
@@ -215,6 +238,7 @@ macro_rules! homogeneous {
 
         /// Of any category: general, projective or affine.
         impl<C: TCategory> From<Transform<Scalar, C, $d>> for QMatrix<$axis, $axis, $n, $n> {
+            #[inline]
             fn from(value: Transform<Scalar, C, $d>) -> Self {
                 Self::from_base(value.into_inner())
             }
