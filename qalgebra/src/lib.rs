@@ -24,6 +24,8 @@ pub mod scalar;
 #[macro_use]
 pub mod geometry;
 
+pub mod constants;
+
 pub use qalgebra_macros::{axis, qmatrix, qvector, uvector};
 
 pub use geometry::{
