@@ -2,7 +2,7 @@
 //! dimensions, but have different meanings.
 //! When not specified, the kind is `()`.
 
-use super::quantity::Quantity;
+use super::quantity::Q;
 
 /// Of angles, and of the quantities made of them, as angular velocities and torques.
 pub struct AngleKind;
@@ -55,6 +55,8 @@ macro_rules! kinds_that_add {
         $(impl KindAdd for $kind {})+
     };
 }
+
+impl KindAdd for () {}
 
 kinds_that_add! {
     AngleKind, SolidAngleKind, InformationKind, ConstituentConcentrationKind,
@@ -196,16 +198,16 @@ kinds_dropped_on_div! {
 macro_rules! convertible {
     ($($any:ident),+) => {
         $(
-            impl<D> From<Quantity<D>> for Quantity<D, $any> {
+            impl<D> From<Q<D>> for Q<D, $any> {
                 #[inline]
-                fn from(quantity: Quantity<D>) -> Self {
+                fn from(quantity: Q<D>) -> Self {
                     Self::from_base(quantity.value)
                 }
             }
 
-            impl<D> From<Quantity<D, $any>> for Quantity<D> {
+            impl<D> From<Q<D, $any>> for Q<D> {
                 #[inline]
-                fn from(quantity: Quantity<D, $any>) -> Self {
+                fn from(quantity: Q<D, $any>) -> Self {
                     Self::from_base(quantity.value)
                 }
             }
@@ -213,4 +215,9 @@ macro_rules! convertible {
     };
 }
 
-all_kinds!(convertible,);
+// All but `TemperatureKind`: a temperature and a temperature interval are not interchangeable, as
+// 0 °C is 273.15 K, but an interval of 0 °C is one of 0 K
+convertible! {
+    AngleKind, SolidAngleKind, InformationKind, ConstituentConcentrationKind,
+    SurfaceTensionKind, KinematicViscosityKind, IlluminanceKind
+}

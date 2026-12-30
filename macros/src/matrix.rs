@@ -48,7 +48,7 @@ fn is_zero(value: &Expr) -> bool {
 
 /// The quantity of `value` in `unit`, which is a type in scope where the macro is called.
 fn measure(value: &Expr, unit: &Ident) -> TokenStream {
-    quote!(::qalgebra::scalar::quantity::Quantity::new::<#unit>(#value))
+    quote!(::qalgebra::scalar::quantity::Q::new::<#unit>(#value))
 }
 
 /// The input of `qmatrix!`: its rows and its columns if they are given, then its entries.
@@ -142,7 +142,7 @@ fn uniform_values<'a>(entries: impl Iterator<Item = &'a Entry> + Clone) -> Vec<T
 
     let values = entries.map(|entry| match entry {
         Entry::Zero(_) if has_units => {
-            quote!(::qalgebra::scalar::quantity::Quantity::<_, _>::ZERO)
+            quote!(::qalgebra::scalar::quantity::Q::<_, _>::ZERO)
         }
         Entry::Zero(_) => quote!(<#ratio>::ZERO),
         Entry::Measure { value, unit } => measure(value, unit),

@@ -51,7 +51,7 @@ macro_rules! tuple_units {
 
 for_each_tuple!(tuple_units);
 
-/// A table of the entries, each with its unit in the base units of the SI, as a [`Quantity`] is
+/// A table of the entries, each with its unit in the base units of the SI, as a [`Q`] is
 /// written. A precision applies to each entry, as in `{:.3}`.
 impl<Rows: AxisUnits, Cols: AxisUnits, const R: usize, const C: usize> fmt::Display
     for QMatrix<Rows, Cols, R, C>

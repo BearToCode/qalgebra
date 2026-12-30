@@ -182,15 +182,28 @@ pub mod diagonal {
 /// Traits for axis operations.
 pub mod arithmetic {
     use super::marker::*;
-    use crate::si::time::Time;
-    use std::ops::{Div, Mul};
+    use crate::{
+        Q,
+        scalar::{
+            Scalar,
+            dimension::{DimInv, DimMul},
+            kind::{KindDiv, KindMul},
+        },
+        si::time::Time,
+    };
 
-    /// An axis whose quantities can each be divided by `Q`, as the derivative of a state by time.
+    /// A quantity that can be divided by `Q`, or an axis whose quantities all can.
+    ///
+    /// Unlike the `/` operator, it keeps the [kind](crate::scalar::kind) of the quantity where it
+    /// makes sense: an angular velocity divided by a time is an angular acceleration.
     pub trait DivBy<Q> {
         type Output;
     }
 
-    /// An axis whose quantities can each be multiplied by `Q`.
+    /// A quantity that can be multiplied by `Q`, or an axis whose quantities all can.
+    ///
+    /// Unlike the `*` operator, it keeps the [kind](crate::scalar::kind) of the quantity where it
+    /// makes sense: a moment of inertia multiplied by an angular velocity is an angular momentum.
     pub trait MulBy<Q> {
         type Output;
     }
@@ -204,14 +217,67 @@ pub mod arithmetic {
 
     /// The derivatives by time of the quantities of the axis `A`, or of the single quantity `A`:
     /// `Derivative<AngularVelocity>` is `AngularAcceleration`, keeping its angle kind.
+    ///
+    /// ```
+    /// use qalgebra::{
+    ///     Angle, AngularAcceleration, AngularVelocity, Derivative, QVector, UVector, q, qvector,
+    ///     si::{angle::radian, angular_velocity::radian_per_second, time::second},
+    ///     uvector,
+    /// };
+    ///
+    /// // Dividing a vector by a time gives its derivative
+    /// let omega = uvector![2.0 radian_per_second, 4.0 radian_per_second];
+    /// let alpha: UVector<AngularAcceleration, 2> = omega / q!(2.0 second);
+    ///
+    /// type State = (Angle, AngularVelocity);
+    /// let state: QVector<State, 2> = qvector![1.0 radian, 2.0 radian_per_second];
+    /// let rate: QVector<Derivative<State>, 2> = state / q!(2.0 second);
+    /// let acceleration: Derivative<AngularVelocity> = rate.get::<1>();
+    /// assert_eq!(acceleration, alpha[0]);
+    /// ```
     pub type Derivative<A> = Quotient<A, Time>;
 
+    // Implementation for single quantities.
+    impl<Dl, Dr, Kl, Kr> DivBy<Q<Dr, Kr>> for Q<Dl, Kl>
+    where
+        Dl: DimMul<Dr::Out>,
+        Dr: DimInv,
+        Kl: KindDiv<Kr>,
+    {
+        type Output = Q<Dl::Out, Kl::Output>;
+    }
+
+    impl<Dl, Dr, Kl, Kr> MulBy<Q<Dr, Kr>> for Q<Dl, Kl>
+    where
+        Dl: DimMul<Dr>,
+        Kl: KindMul<Kr>,
+    {
+        type Output = Q<Dl::Out, Kl::Output>;
+    }
+
+    // Implementation for plain numbers.
+    impl<D, K> DivBy<Scalar> for Q<D, K> {
+        type Output = Self;
+    }
+
+    impl<D, K> MulBy<Scalar> for Q<D, K> {
+        type Output = Self;
+    }
+
+    impl<D: DimInv, K> DivBy<Q<D, K>> for Scalar {
+        type Output = Q<D::Out>;
+    }
+
+    impl<D, K> MulBy<Q<D, K>> for Scalar {
+        type Output = Q<D, K>;
+    }
+
     // Implementation for the marker structs.
-    impl<Q: Div<D>, D> DivBy<D> for Same<Q> {
+    impl<Q: DivBy<D>, D> DivBy<D> for Same<Q> {
         type Output = Same<Q::Output>;
     }
 
-    impl<Q: Mul<M>, M> MulBy<M> for Same<Q> {
+    impl<Q: MulBy<M>, M> MulBy<M> for Same<Q> {
         type Output = Same<Q::Output>;
     }
 
@@ -232,12 +298,12 @@ pub mod arithmetic {
     /// Implement [`DivBy`] and [`MulBy`] for each tuple axis.
     macro_rules! impl_tuple_arithmetic {
         ($n:literal: $($q:ident $value:ident $i:literal),+) => {
-            impl<$($q: Div<_Q>,)+ _Q> DivBy<_Q> for ($($q,)+) {
-                type Output = ($(<$q as Div<_Q>>::Output,)+);
+            impl<$($q: DivBy<_Q>,)+ _Q> DivBy<_Q> for ($($q,)+) {
+                type Output = ($(<$q as DivBy<_Q>>::Output,)+);
             }
 
-            impl<$($q: Mul<_Q>,)+ _Q> MulBy<_Q> for ($($q,)+) {
-                type Output = ($(<$q as Mul<_Q>>::Output,)+);
+            impl<$($q: MulBy<_Q>,)+ _Q> MulBy<_Q> for ($($q,)+) {
+                type Output = ($(<$q as MulBy<_Q>>::Output,)+);
             }
         }
     }

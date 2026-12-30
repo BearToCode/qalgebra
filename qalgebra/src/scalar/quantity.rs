@@ -1,4 +1,4 @@
-//! The base [`Quantity`] struct, together with its corresponding [`Unit`] it is
+//! The base [`Q`] struct, together with its corresponding [`Unit`] it is
 //! written is.
 
 use std::{marker::PhantomData, num::FpCategory};
@@ -14,7 +14,7 @@ use crate::{
 
 /// A value of the [dimension](super::dimension) `D` and of the [kind](super::kind) `K`,
 /// stored in the base units of the SI. Its quantities have names, such as
-/// [`Length`](crate::si::length::Length) for `Quantity<m>`, and are written in their units
+/// [`Length`](crate::si::length::Length) for `Q<m>`, and are written in their units
 /// with [`q!`](crate::q):
 ///
 /// ```
@@ -24,17 +24,19 @@ use crate::{
 /// assert_eq!(RUNWAY, q!(2000.0 meter));
 /// ```
 #[repr(transparent)]
-pub struct Quantity<D = (), K = ()> {
+pub struct Q<D = (), K = ()> {
     /// The value in the base units.
     pub value: Scalar,
     /// The dimension and kind of the quantity.
     dimension: PhantomData<(D, K)>,
 }
 
+pub type Quantity = Q;
+
 /// A unit of a quantity, which values of it are written in.
 pub trait Unit {
     /// The quantity it measures.
-    type Quantity;
+    type Q;
     /// The base units of the SI in one of it, once [`CONSTANT`](Self::CONSTANT) is added.
     const COEFFICIENT: Scalar;
     /// The base offset of the reference value, as in Celsius.
@@ -56,19 +58,19 @@ pub trait ToBase {
     fn to_base(self) -> Scalar;
 }
 
-impl<D, K> FromBase for Quantity<D, K> {
+impl<D, K> FromBase for Q<D, K> {
     fn from_base(si: Scalar) -> Self {
         Self::from_base(si)
     }
 }
 
-impl<D, K> ToBase for Quantity<D, K> {
+impl<D, K> ToBase for Q<D, K> {
     fn to_base(self) -> Scalar {
         self.value
     }
 }
 
-impl<D, K> Quantity<D, K> {
+impl<D, K> Q<D, K> {
     pub const ZERO: Self = Self::from_base(0.0);
 
     /// The quantity of `value` in the base units of the SI.
@@ -82,13 +84,13 @@ impl<D, K> Quantity<D, K> {
 
     /// The quantity of `value` in the unit `U`.
     #[inline]
-    pub const fn new<U: Unit<Quantity = Self>>(value: Scalar) -> Self {
+    pub const fn new<U: Unit<Q = Self>>(value: Scalar) -> Self {
         Self::from_base((value + U::CONSTANT) * U::COEFFICIENT)
     }
 
     /// The value in the unit `U`.
     #[inline]
-    pub const fn get<U: Unit<Quantity = Self>>(self) -> Scalar {
+    pub const fn get<U: Unit<Q = Self>>(self) -> Scalar {
         self.value / U::COEFFICIENT - U::CONSTANT
     }
 
@@ -161,45 +163,45 @@ impl<D, K> Quantity<D, K> {
 
     /// The four quadrant arctangent of `self`, as `y`, and `other`, as `x`.
     #[inline]
-    pub fn atan2(self, other: Self) -> Quantity<(), AngleKind> {
-        Quantity::from_base(self.value.atan2(other.value))
+    pub fn atan2(self, other: Self) -> Q<(), AngleKind> {
+        Q::from_base(self.value.atan2(other.value))
     }
 
     /// The reciprocal, of the reciprocal dimension.
     #[inline]
-    pub fn recip(self) -> Quantity<D::Out>
+    pub fn recip(self) -> Q<D::Out>
     where
         D: DimInv,
     {
-        Quantity::from_base(self.value.recip())
+        Q::from_base(self.value.recip())
     }
 
     /// The power `N`, of the dimension to the power `N`, as `powi::<2>` of a length is an area.
     #[inline]
-    pub fn powi<const N: i8>(self) -> Quantity<<D as DimPow<E<N>>>::Out>
+    pub fn powi<const N: i8>(self) -> Q<<D as DimPow<E<N>>>::Out>
     where
         D: DimPow<E<N>>,
     {
-        Quantity::from_base(self.value.powi(N as i32))
+        Q::from_base(self.value.powi(N as i32))
     }
 
     /// The square root, of half the dimension: that of an area is a length. Only quantities
     /// whose dimension has even exponents have one.
     #[inline]
-    pub fn sqrt(self) -> Quantity<<D as DimRoot<E<2>>>::Out>
+    pub fn sqrt(self) -> Q<<D as DimRoot<E<2>>>::Out>
     where
         D: DimRoot<E<2>>,
     {
-        Quantity::from_base(self.value.sqrt())
+        Q::from_base(self.value.sqrt())
     }
 
     /// The cube root, of a third of the dimension.
     #[inline]
-    pub fn cbrt(self) -> Quantity<<D as DimRoot<E<3>>>::Out>
+    pub fn cbrt(self) -> Q<<D as DimRoot<E<3>>>::Out>
     where
         D: DimRoot<E<3>>,
     {
-        Quantity::from_base(self.value.cbrt())
+        Q::from_base(self.value.cbrt())
     }
 }
 
@@ -209,52 +211,52 @@ impl Angle {
     pub const FULL_TURN: Self = Self::from_base(2.0 * std::f64::consts::PI as Scalar);
 
     #[inline]
-    pub fn sin(self) -> Quantity {
-        Quantity::from_base(self.value.sin())
+    pub fn sin(self) -> Q {
+        Q::from_base(self.value.sin())
     }
 
     #[inline]
-    pub fn cos(self) -> Quantity {
-        Quantity::from_base(self.value.cos())
+    pub fn cos(self) -> Q {
+        Q::from_base(self.value.cos())
     }
 
     #[inline]
-    pub fn tan(self) -> Quantity {
-        Quantity::from_base(self.value.tan())
+    pub fn tan(self) -> Q {
+        Q::from_base(self.value.tan())
     }
 
     #[inline]
-    pub fn sin_cos(self) -> (Quantity, Quantity) {
+    pub fn sin_cos(self) -> (Q, Q) {
         let (sin, cos) = self.value.sin_cos();
-        (Quantity::from_base(sin), Quantity::from_base(cos))
+        (Q::from_base(sin), Q::from_base(cos))
     }
 
     #[inline]
-    pub fn sinh(self) -> Quantity {
-        Quantity::from_base(self.value.sinh())
+    pub fn sinh(self) -> Q {
+        Q::from_base(self.value.sinh())
     }
 
     #[inline]
-    pub fn cosh(self) -> Quantity {
-        Quantity::from_base(self.value.cosh())
+    pub fn cosh(self) -> Q {
+        Q::from_base(self.value.cosh())
     }
 
     #[inline]
-    pub fn tanh(self) -> Quantity {
-        Quantity::from_base(self.value.tanh())
+    pub fn tanh(self) -> Q {
+        Q::from_base(self.value.tanh())
     }
 }
 
-impl<D, K> Clone for Quantity<D, K> {
+impl<D, K> Clone for Q<D, K> {
     #[inline]
     fn clone(&self) -> Self {
         *self
     }
 }
 
-impl<D, K> Copy for Quantity<D, K> {}
+impl<D, K> Copy for Q<D, K> {}
 
-impl<D, K> Default for Quantity<D, K> {
+impl<D, K> Default for Q<D, K> {
     #[inline]
     fn default() -> Self {
         Self::ZERO
@@ -288,7 +290,7 @@ macro_rules! quantity {
                 pub struct $unit;
 
                 impl Unit for $unit {
-                    type Quantity = $name;
+                    type Q = $name;
                     const COEFFICIENT: Scalar = $coefficient;
                     const CONSTANT: Scalar = quantity!(@constant $($constant)?);
                     const ABBREVIATION: &'static str = $abbreviation;

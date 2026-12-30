@@ -13,11 +13,11 @@
 
 use super::dimension::{A, K, cd, kg, m, mol, s};
 use super::kind::*;
-use super::quantity::{Quantity, Unit};
+use super::quantity::{Q, Unit};
 
 quantity! {
     /// Absement (base unit meter second, m · s).
-    absement: Absement = Quantity<m<1, s>>;
+    absement: Absement = Q<m<1, s>>;
     yottameter_second: prefix!(yotta); "Ym · s", "yottameter second", "yottameter seconds";
     zettameter_second: prefix!(zetta); "Zm · s", "zettameter second", "zettameter seconds";
     exameter_second: prefix!(exa); "Em · s", "exameter second", "exameter seconds";
@@ -46,7 +46,7 @@ quantity! {
 
 quantity! {
     /// Acceleration (base unit meter per second squared, m · s⁻²).
-    acceleration: Acceleration = Quantity<m<1, s<-2>>>;
+    acceleration: Acceleration = Q<m<1, s<-2>>>;
     yottameter_per_second_squared: prefix!(yotta); "Ym/s²", "yottameter per second squared", "yottameters per second squared";
     zettameter_per_second_squared: prefix!(zetta); "Zm/s²", "zettameter per second squared", "zettameters per second squared";
     exameter_per_second_squared: prefix!(exa); "Em/s²", "exameter per second squared", "exameters per second squared";
@@ -77,7 +77,7 @@ quantity! {
 
 quantity! {
     /// Action (base unit joule second, kg ⋅ m² ⋅ s⁻¹).
-    action: Action = Quantity<m<2, kg<1, s<-1>>>>;
+    action: Action = Q<m<2, kg<1, s<-1>>>>;
     joule_second: prefix!(none); "J · s", "joule second", "joule seconds";
     atomic_unit_of_action: 1.054_571_817_E-34; "ħ", "atomic unit of action", "atomic units of action";
     reduced_planck_constant: 1.054_571_817_E-34; "ħ", "reduced planck constant", "reduced planck constants";
@@ -88,7 +88,7 @@ quantity! {
 
 quantity! {
     /// Amount of substance (base unit mole, mol).
-    amount_of_substance: AmountOfSubstance = Quantity<mol>;
+    amount_of_substance: AmountOfSubstance = Q<mol>;
     yottamole: prefix!(yotta); "Ymol", "yottamole", "yottamoles";
     zettamole: prefix!(zetta); "Zmol", "zettamole", "zettamoles";
     examole: prefix!(exa); "Emol", "examole", "examoles";
@@ -119,7 +119,7 @@ quantity! {
 
 quantity! {
     /// Angle (dimensionless quantity).
-    angle: Angle = Quantity<(), AngleKind>;
+    angle: Angle = Q<(), AngleKind>;
     radian: 1.0_E0; "rad", "radian", "radians";
     revolution: 6.283_185_307_179_586_E0; "r", "revolution", "revolutions";
     degree: 1.745_329_251_994_329_5_E-2; "°", "degree", "degrees";
@@ -131,28 +131,28 @@ quantity! {
 
 quantity! {
     /// Angular Absement (base unit radian second, s).
-    angular_absement: AngularAbsement = Quantity<s, AngleKind>;
+    angular_absement: AngularAbsement = Q<s, AngleKind>;
     radian_second: prefix!(none); "rad · s", "radian second", "radian seconds";
     degree_second: 1.745_329_251_994_329_5_E-2; "° · s", "degree second", "degree seconds";
 }
 
 quantity! {
     /// Angular acceleration (base unit radian per second squared, s⁻²).
-    angular_acceleration: AngularAcceleration = Quantity<s<-2>, AngleKind>;
+    angular_acceleration: AngularAcceleration = Q<s<-2>, AngleKind>;
     radian_per_second_squared: 1.0; "rad/s²", "radian per second squared", "radians per second squared";
     degree_per_second_squared: 1.745_329_251_994_329_5_E-2; "°/s²", "degree per second squared", "degrees per second squared";
 }
 
 quantity! {
     /// Angular jerk (base unit radian per second cubed, s⁻³).
-    angular_jerk: AngularJerk = Quantity<s<-3>, AngleKind>;
+    angular_jerk: AngularJerk = Q<s<-3>, AngleKind>;
     radian_per_second_cubed: 1.0; "rad/s³", "radian per second cubed", "radians per second cubed";
     degree_per_second_cubed: 1.745_329_251_994_329_5_E-2; "°/s³", "degree per second cubed", "degrees per second cubed";
 }
 
 quantity! {
     /// Angular momentum (base unit kilogram square meter per second, kg · m² · s⁻¹).
-    angular_momentum: AngularMomentum = Quantity<m<2, kg<1, s<-1>>>, AngleKind>;
+    angular_momentum: AngularMomentum = Q<m<2, kg<1, s<-1>>>, AngleKind>;
     kilogram_square_meter_per_second: prefix!(kilo) / prefix!(kilo); "kg · m²/s", "kilogram square meter per second", "kilogram square meters per second";
     yottanewton_meter_second: prefix!(yotta); "YN · m · s", "yottanewton meter second", "yottanewton meter seconds";
     zettanewton_meter_second: prefix!(zetta); "ZN · m · s", "zettanewton meter second", "zettanewton meter seconds";
@@ -199,7 +199,7 @@ quantity! {
 
 quantity! {
     /// Angular velocity (base unit radian per second, s⁻¹).
-    angular_velocity: AngularVelocity = Quantity<s<-1>, AngleKind>;
+    angular_velocity: AngularVelocity = Q<s<-1>, AngleKind>;
     radian_per_second: 1.0_E0; "rad/s", "radian per second", "radians per second";
     degree_per_second: 1.745_329_251_994_329_5_E-2; "°/s", "degree per second", "degrees per second";
     revolution_per_second: 6.283_185_307_179_586_E0; "rps", "revolution per second", "revolutions per second";
@@ -209,7 +209,7 @@ quantity! {
 
 quantity! {
     /// Area (base unit square meter, m²).
-    area: Area = Quantity<m<2>>;
+    area: Area = Q<m<2>>;
     square_yottameter: prefix!(yotta) * prefix!(yotta); "Ym²", "square yottameter", "square yottameters";
     square_zettameter: prefix!(zetta) * prefix!(zetta); "Zm²", "square zettameter", "square zettameters";
     square_exameter: prefix!(exa) * prefix!(exa); "Em²", "square exameter", "square exameters";
@@ -269,7 +269,7 @@ quantity! {
 
 quantity! {
     /// Areal density of states (base unit 1 / square meter joule, kg⁻¹ · m⁻⁴ · s²).
-    areal_density_of_states: ArealDensityOfStates = Quantity<m<-4, kg<-1, s<2>>>, ConstituentConcentrationKind>;
+    areal_density_of_states: ArealDensityOfStates = Q<m<-4, kg<-1, s<2>>>, ConstituentConcentrationKind>;
     state_per_square_meter_joule: prefix!(none); "1/(m² · J)", "state per square meter joule", "states per square meter joule";
     state_per_square_centimeter_joule: prefix!(none) / prefix!(centi) / prefix!(centi); "1/(cm² · J)", "state per square centimeter joule", "states per square centimeter joule";
     state_per_square_centimeter_electronvolt: prefix!(none) / prefix!(centi) / prefix!(centi) / 1.602_176_634_E-19; "1/(cm² · eV)", "state per square centimeter electronvolt", "states per square centimeter electronvolt";
@@ -277,13 +277,13 @@ quantity! {
 
 quantity! {
     /// Areal heat capacity (base unit joule per square meter kelvin, kg · s⁻² · K⁻¹).
-    areal_heat_capacity: ArealHeatCapacity = Quantity<kg<1, s<-2, K<-1>>>>;
+    areal_heat_capacity: ArealHeatCapacity = Q<kg<1, s<-2, K<-1>>>>;
     joule_per_square_meter_kelvin: prefix!(none); "J/(m² · K)", "joule per square meter kelvin", "joules per square meter kelvin";
 }
 
 quantity! {
     /// Areal mass density (base unit kilogram per square meter, m⁻² · kg).
-    areal_mass_density: ArealMassDensity = Quantity<m<-2, kg>>;
+    areal_mass_density: ArealMassDensity = Q<m<-2, kg>>;
     kilogram_per_square_meter: prefix!(none); "kg/m²", "kilogram per square meter", "kilograms per square meter";
     gram_per_square_meter: prefix!(milli); "g/m²", "gram per square meter", "grams per square meter";
     gram_per_square_centimeter: prefix!(milli) / prefix!(centi) / prefix!(centi); "g/cm²", "gram per square centimeter", "grams per square centimeter";
@@ -292,7 +292,7 @@ quantity! {
 
 quantity! {
     /// Areal number density (base unit 1 per square meter, m⁻²).
-    areal_number_density: ArealNumberDensity = Quantity<m<-2>, ConstituentConcentrationKind>;
+    areal_number_density: ArealNumberDensity = Q<m<-2>, ConstituentConcentrationKind>;
     per_square_kilometer: prefix!(none) / prefix!(kilo) / prefix!(kilo); "km⁻²", "per square kilometer", "per square kilometer";
     per_square_meter: prefix!(none); "m⁻²", "per square meter", "per square meter";
     per_square_decimeter: prefix!(none) / prefix!(deci) / prefix!(deci); "dm⁻²", "per square decimeter", "per square decimeter";
@@ -312,7 +312,7 @@ quantity! {
 
 quantity! {
     /// Areal number rate (base unit 1 per square meter second, m⁻² · s⁻¹).
-    areal_number_rate: ArealNumberRate = Quantity<m<-2, s<-1>>, ConstituentConcentrationKind>;
+    areal_number_rate: ArealNumberRate = Q<m<-2, s<-1>>, ConstituentConcentrationKind>;
     per_square_meter_second: prefix!(none); "m⁻² · s⁻¹", "per square meter second", "per square meter second";
     per_square_centimeter_second: prefix!(none) / prefix!(centi) / prefix!(centi); "cm⁻² · s⁻¹", "per square centimeter second", "per square centimeter second";
     per_acre_second: prefix!(none) / 4.046_873_E3; "ac⁻¹ · s⁻¹", "per acre second", "per acre second";
@@ -328,7 +328,7 @@ quantity! {
 
 quantity! {
     /// Available energy (base unit joule per kilogram, m² · s⁻²).
-    available_energy: AvailableEnergy = Quantity<m<2, s<-2>>>;
+    available_energy: AvailableEnergy = Q<m<2, s<-2>>>;
     yottajoule_per_kilogram: prefix!(yotta); "YJ/kg", "yottajoule per kilogram", "yottajoules per kilogram";
     zettajoule_per_kilogram: prefix!(zetta); "ZJ/kg", "zettajoule per kilogram", "zettajoules per kilogram";
     exajoule_per_kilogram: prefix!(exa); "EJ/kg", "exajoule per kilogram", "exajoules per kilogram";
@@ -373,7 +373,7 @@ quantity! {
 
 quantity! {
     /// Capacitance (base unit farad, m⁻² · kg⁻¹ · s⁴ · A²).
-    capacitance: Capacitance = Quantity<m<-2, kg<-1, s<4, A<2>>>>>;
+    capacitance: Capacitance = Q<m<-2, kg<-1, s<4, A<2>>>>>;
     yottafarad: prefix!(yotta); "YF", "yottafarad", "yottafarads";
     zettafarad: prefix!(zetta); "ZF", "zettafarad", "zettafarads";
     exafarad: prefix!(exa); "EF", "exafarad", "exafarads";
@@ -401,7 +401,7 @@ quantity! {
 
 quantity! {
     /// Catalytic activity (base unit katal, mol · s⁻¹).
-    catalytic_activity: CatalyticActivity = Quantity<s<-1, mol>>;
+    catalytic_activity: CatalyticActivity = Q<s<-1, mol>>;
     yottakatal: prefix!(yotta); "Ykat", "yottakatal", "yottakatals";
     zettakatal: prefix!(zetta); "Zkat", "zettakatal", "zettakatals";
     exakatal: prefix!(exa); "Ekat", "exakatal", "exakatals";
@@ -454,7 +454,7 @@ quantity! {
 
 quantity! {
     /// Catalytic activity concentration (base unit katal per cubic meter, mol · s⁻¹ · m⁻³).
-    catalytic_activity_concentration: CatalyticActivityConcentration = Quantity<m<-3, s<-1, mol>>, ConstituentConcentrationKind>;
+    catalytic_activity_concentration: CatalyticActivityConcentration = Q<m<-3, s<-1, mol>>, ConstituentConcentrationKind>;
     yottakatal_per_cubic_meter: prefix!(yotta); "Ykat/m³", "yottakatal per cubic meter", "yottakatals per cubic meter";
     zettakatal_per_cubic_meter: prefix!(zetta); "Zkat/m³", "zettakatal per cubic meter", "zettakatals per cubic meter";
     exakatal_per_cubic_meter: prefix!(exa); "Ekat/m³", "exakatal per cubic meter", "exakatals per cubic meter";
@@ -558,7 +558,7 @@ quantity! {
 
 quantity! {
     /// Compressibility coefficient (base unit 1 / pascal, kg⁻¹ · m · s²).
-    compressibility_coefficient: CompressibilityCoefficient = Quantity<m<1, kg<-1, s<2>>>>;
+    compressibility_coefficient: CompressibilityCoefficient = Q<m<1, kg<-1, s<2>>>>;
     per_yottapascal: prefix!(none) / prefix!(yotta); "YPa⁻¹", "per yottapascal", "per yottapascal";
     per_zettapascal: prefix!(none) / prefix!(zetta); "ZPa⁻¹", "per zettapascal", "per zettapascal";
     per_exapascal: prefix!(none) / prefix!(exa); "EPa⁻¹", "per exapascal", "per exapascal";
@@ -588,7 +588,7 @@ quantity! {
 
 quantity! {
     /// Curvature (base unit radian per meter, m⁻¹).
-    curvature: Curvature = Quantity<m<-1>, AngleKind>;
+    curvature: Curvature = Q<m<-1>, AngleKind>;
     radian_per_meter: 1.0_E0; "rad/m", "radian per meter", "radians per meter";
     degree_per_meter: 1.745_329_251_994_329_5_E-2; "°/m", "degree per meter", "degrees per meter";
     radian_per_millimeter: 1000.0; "rad/mm", "radian per millimeter", "radians per millimeter";
@@ -597,7 +597,7 @@ quantity! {
 
 quantity! {
     /// Diffusion coefficient (base unit square meter per second, m² · s⁻¹).
-    diffusion_coefficient: DiffusionCoefficient = Quantity<m<2, s<-1>>>;
+    diffusion_coefficient: DiffusionCoefficient = Q<m<2, s<-1>>>;
     square_meter_per_second: prefix!(none); "m²/s", "square meter per second", "square meters per second";
     square_centimeter_per_second: prefix!(centi) * prefix!(centi); "cm²/s", "square centimeter per second", "square centimeters per second";
     square_millimeter_per_second: prefix!(milli) * prefix!(milli); "mm²/s", "square millimeter per second", "square millimeters per second";
@@ -609,7 +609,7 @@ quantity! {
 
 quantity! {
     /// Dynamic viscosity (base unit pascal second, kg · m⁻¹ · s⁻¹).
-    dynamic_viscosity: DynamicViscosity = Quantity<m<-1, kg<1, s<-1>>>>;
+    dynamic_viscosity: DynamicViscosity = Q<m<-1, kg<1, s<-1>>>>;
     pascal_second: prefix!(none); "Pa · s", "pascal second", "pascal seconds";
     millipascal_second: prefix!(milli); "mPa · s", "millipascal second", "millipascal seconds";
     micropascal_second: prefix!(micro); "µPa · s", "micropascal second", "micropascal seconds";
@@ -626,7 +626,7 @@ quantity! {
 
 quantity! {
     /// Electric charge (base unit coulomb, A · s).
-    electric_charge: ElectricCharge = Quantity<s<1, A>>;
+    electric_charge: ElectricCharge = Q<s<1, A>>;
     yottacoulomb: prefix!(yotta); "YC", "yottacoulomb", "yottacoulombs";
     zettacoulomb: prefix!(zetta); "ZC", "zettacoulomb", "zettacoulombs";
     exacoulomb: prefix!(exa); "EC", "exacoulomb", "exacoulombs";
@@ -668,28 +668,28 @@ quantity! {
 
 quantity! {
     /// Electric charge areal density (base unit coulomb per square meter, m⁻² · A · s).
-    electric_charge_areal_density: ElectricChargeArealDensity = Quantity<m<-2, s<1, A>>, ConstituentConcentrationKind>;
+    electric_charge_areal_density: ElectricChargeArealDensity = Q<m<-2, s<1, A>>, ConstituentConcentrationKind>;
     coulomb_per_square_meter: prefix!(none); "C/m²", "coulomb per square meter", "coulombs per square meter";
     coulomb_per_square_centimeter: prefix!(none) / prefix!(centi) / prefix!(centi); "C/cm²", "coulomb per square centimeter", "coulombs per square centimeter";
 }
 
 quantity! {
     /// Electric charge linear density (base unit coulomb per meter, m⁻¹ · A · s).
-    electric_charge_linear_density: ElectricChargeLinearDensity = Quantity<m<-1, s<1, A>>, ConstituentConcentrationKind>;
+    electric_charge_linear_density: ElectricChargeLinearDensity = Q<m<-1, s<1, A>>, ConstituentConcentrationKind>;
     coulomb_per_meter: prefix!(none); "C/m", "coulomb per meter", "coulombs per meter";
     coulomb_per_centimeter: prefix!(none) / prefix!(centi); "C/cm", "coulomb per centimeter", "coulombs per centimeter";
 }
 
 quantity! {
     /// Electric charge volumetric density (base unit coulomb per cubic meter, m⁻³ · A · s).
-    electric_charge_volumetric_density: ElectricChargeVolumetricDensity = Quantity<m<-3, s<1, A>>, ConstituentConcentrationKind>;
+    electric_charge_volumetric_density: ElectricChargeVolumetricDensity = Q<m<-3, s<1, A>>, ConstituentConcentrationKind>;
     coulomb_per_cubic_meter: prefix!(none); "C/m³", "coulomb per cubic meter", "coulombs per cubic meter";
     coulomb_per_cubic_centimeter: prefix!(none) / prefix!(centi) / prefix!(centi) / prefix!(centi); "C/cm³", "coulomb per cubic centimeter", "coulombs per cubic centimeter";
 }
 
 quantity! {
     /// Electric current (base unit ampere, A).
-    electric_current: ElectricCurrent = Quantity<A>;
+    electric_current: ElectricCurrent = Q<A>;
     yottaampere: prefix!(yotta); "YA", "yottaampere", "yottaamperes";
     zettaampere: prefix!(zetta); "ZA", "zettaampere", "zettaamperes";
     exaampere: prefix!(exa); "EA", "exaampere", "exaamperes";
@@ -720,7 +720,7 @@ quantity! {
 
 quantity! {
     /// Electric current density (base unit ampere per square meter, m⁻² · A).
-    electric_current_density: ElectricCurrentDensity = Quantity<m<-2, A>, ConstituentConcentrationKind>;
+    electric_current_density: ElectricCurrentDensity = Q<m<-2, A>, ConstituentConcentrationKind>;
     ampere_per_square_meter: prefix!(none); "A/m²", "ampere per square meter", "amperes per square meter";
     ampere_per_square_centimeter: prefix!(none) / prefix!(centi) / prefix!(centi); "A/cm²", "ampere per square centimeter", "amperes per square centimeter";
     ampere_per_square_millimeter: prefix!(none) / prefix!(milli) / prefix!(milli); "A/mm²", "ampere per square millimeter", "amperes per square millimeter";
@@ -728,7 +728,7 @@ quantity! {
 
 quantity! {
     /// Electric dipole moment (base unit coulomb meter, m · s · A).
-    electric_dipole_moment: ElectricDipoleMoment = Quantity<m<1, s<1, A>>>;
+    electric_dipole_moment: ElectricDipoleMoment = Q<m<1, s<1, A>>>;
     coulomb_meter: prefix!(none); "C · m", "coulomb meter", "coulomb meters";
     atomic_unit_of_charge_centimeter: 1.602_176_634_E-19 * prefix!(centi); "a.u. of charge · cm", "atomic unit of charge centimeter", "atomic unit of charge centimeters";
     elementary_charge_centimeter: 1.602_176_634_E-19 * prefix!(centi); "e · cm", "elementary charge centimeter", "elementary charge centimeters";
@@ -738,14 +738,14 @@ quantity! {
 
 quantity! {
     /// Electric displacement field (base unit coulomb per square meter, m⁻² · A · s).
-    electric_displacement_field: ElectricDisplacementField = Quantity<m<-2, s<1, A>>>;
+    electric_displacement_field: ElectricDisplacementField = Q<m<-2, s<1, A>>>;
     coulomb_per_square_meter: prefix!(none); "C/m²", "coulomb per square meter", "coulombs per square meter";
     coulomb_per_square_centimeter: prefix!(none) / prefix!(centi) / prefix!(centi); "C/cm²", "coulomb per square centimeter", "coulombs per square centimeter";
 }
 
 quantity! {
     /// Electric field (base unit volt per meter, m ⋅ kg ⋅ s⁻³ ⋅ A⁻¹).
-    electric_field: ElectricField = Quantity<m<1, kg<1, s<-3, A<-1>>>>>;
+    electric_field: ElectricField = Q<m<1, kg<1, s<-3, A<-1>>>>>;
     volt_per_meter: prefix!(none); "V/m", "volt per meter", "volts per meter";
     volt_per_centimeter: prefix!(none) / prefix!(centi); "V/cm", "volt per centimeter", "volts per centimeter";
     volt_per_millimeter: prefix!(none) / prefix!(milli); "V/mm", "volt per millimeter", "volts per millimeter";
@@ -759,21 +759,21 @@ quantity! {
 
 quantity! {
     /// Electric Flux (base unit volt meter, m³ ⋅ kg ⋅ s⁻³ ⋅ A⁻¹).
-    electric_flux: ElectricFlux = Quantity<m<3, kg<1, s<-3, A<-1>>>>>;
+    electric_flux: ElectricFlux = Q<m<3, kg<1, s<-3, A<-1>>>>>;
     volt_meter: prefix!(none); "V ⋅ m", "volt meter", "volt meters";
     volt_centimeter: prefix!(none) * prefix!(centi); "V ⋅ cm", "volt centimeter", "volt centimeters";
 }
 
 quantity! {
     /// Electric permittivity (base unit farad per meter, m⁻³ · kg⁻¹ · s⁴ · A²).
-    electric_permittivity: ElectricPermittivity = Quantity<m<-3, kg<-1, s<4, A<2>>>>>;
+    electric_permittivity: ElectricPermittivity = Q<m<-3, kg<-1, s<4, A<2>>>>>;
     farad_per_meter: prefix!(none); "F/m", "farad per meter", "farads per meter";
     vacuum_electric_permittivity: 8.854_187_812_8_E-12; "ε₀", "vacuum electric permittivity", "vacuum electric permittivity";
 }
 
 quantity! {
     /// Electric potential (base unit volt, m² · kg · s⁻³ · A⁻¹).
-    electric_potential: ElectricPotential = Quantity<m<2, kg<1, s<-3, A<-1>>>>>;
+    electric_potential: ElectricPotential = Q<m<2, kg<1, s<-3, A<-1>>>>>;
     yottavolt: prefix!(yotta); "YV", "yottavolt", "yottavolts";
     zettavolt: prefix!(zetta); "ZV", "zettavolt", "zettavolts";
     exavolt: prefix!(exa); "EV", "exavolt", "exavolts";
@@ -801,7 +801,7 @@ quantity! {
 
 quantity! {
     /// Electric quadrupole moment (base unit coulomb square meter, m² · s · A).
-    electric_quadrupole_moment: ElectricQuadrupoleMoment = Quantity<m<2, s<1, A>>>;
+    electric_quadrupole_moment: ElectricQuadrupoleMoment = Q<m<2, s<1, A>>>;
     coulomb_square_meter: prefix!(none); "C · m²", "coulomb square meter", "coulomb square meters";
     elementary_charge_barn: 1.602_176_634_E-19 * 1.0_E-28; "e · b", "elementary charge barn", "elementary charge barns";
     atomic_unit_of_electric_quadrupole_moment: 4.486_551_524_613_E-40; "e · a₀²", "atomic unit of electric quadrupole moment", "atomic units of electric quadrupole moment";
@@ -809,7 +809,7 @@ quantity! {
 
 quantity! {
     /// Electrical conductance (base unit siemens, m⁻² · kg⁻¹ · s³ · A²).
-    electrical_conductance: ElectricalConductance = Quantity<m<-2, kg<-1, s<3, A<2>>>>>;
+    electrical_conductance: ElectricalConductance = Q<m<-2, kg<-1, s<3, A<2>>>>>;
     yottasiemens: prefix!(yotta); "YS", "yottasiemens", "yottasiemens";
     zettasiemens: prefix!(zetta); "ZS", "zettasiemens", "zettasiemens";
     exasiemens: prefix!(exa); "ES", "exasiemens", "exasiemens";
@@ -840,21 +840,21 @@ quantity! {
 
 quantity! {
     /// Electrical conductivity (base unit siemens per meter, m⁻³ · kg⁻¹ · s³ · A²).
-    electrical_conductivity: ElectricalConductivity = Quantity<m<-3, kg<-1, s<3, A<2>>>>>;
+    electrical_conductivity: ElectricalConductivity = Q<m<-3, kg<-1, s<3, A<2>>>>>;
     siemens_per_meter: prefix!(none); "S/m", "siemens per meter", "siemens per meter";
     siemens_per_centimeter: prefix!(none) / prefix!(centi); "S/cm", "siemens per centimeter", "siemens per centimeter";
 }
 
 quantity! {
     /// Electrical mobility (base unit square meter per volt second, kg⁻¹ · s² · A).
-    electrical_mobility: ElectricalMobility = Quantity<kg<-1, s<2, A>>>;
+    electrical_mobility: ElectricalMobility = Q<kg<-1, s<2, A>>>;
     square_meter_per_volt_second: prefix!(none); "m²/(V · s)", "square meter per volt second", "square meters per volt second";
     square_centimeter_per_volt_second: prefix!(centi) * prefix!(centi); "cm²/(V · s)", "square centimeter per volt second", "square centimeters per volt second";
 }
 
 quantity! {
     /// Electrical resistance (base unit ohm, m² · kg · s⁻³ · A⁻²).
-    electrical_resistance: ElectricalResistance = Quantity<m<2, kg<1, s<-3, A<-2>>>>>;
+    electrical_resistance: ElectricalResistance = Q<m<2, kg<1, s<-3, A<-2>>>>>;
     yottaohm: prefix!(yotta); "YΩ", "yottaohm", "yottaohms";
     zettaohm: prefix!(zetta); "ZΩ", "zettaohm", "zettaohms";
     exaohm: prefix!(exa); "EΩ", "exaohm", "exaohms";
@@ -882,7 +882,7 @@ quantity! {
 
 quantity! {
     /// Electrical resistivity (base unit ohm meter, m³ · kg · s⁻³ · A⁻²).
-    electrical_resistivity: ElectricalResistivity = Quantity<m<3, kg<1, s<-3, A<-2>>>>>;
+    electrical_resistivity: ElectricalResistivity = Q<m<3, kg<1, s<-3, A<-2>>>>>;
     yottaohm_meter: prefix!(yotta); "YΩ · m", "yottaohm meter", "yottaohm meters";
     zettaohm_meter: prefix!(zetta); "ZΩ · m", "zettaohm meter", "zettaohm meters";
     exaohm_meter: prefix!(exa); "EΩ · m", "exaohm meter", "exaohm meters";
@@ -917,7 +917,7 @@ quantity! {
 
 quantity! {
     /// Energy (base unit joule, kg · m² · s⁻²).
-    energy: Energy = Quantity<m<2, kg<1, s<-2>>>>;
+    energy: Energy = Q<m<2, kg<1, s<-2>>>>;
     yottajoule: prefix!(yotta); "YJ", "yottajoule", "yottajoules";
     zettajoule: prefix!(zetta); "ZJ", "zettajoule", "zettajoules";
     exajoule: prefix!(exa); "EJ", "exajoule", "exajoules";
@@ -983,7 +983,7 @@ quantity! {
 
 quantity! {
     /// Force (base unit newton, kg · m · s⁻²).
-    force: Force = Quantity<m<1, kg<1, s<-2>>>>;
+    force: Force = Q<m<1, kg<1, s<-2>>>>;
     yottanewton: prefix!(yotta); "YN", "yottanewton", "yottanewtons";
     zettanewton: prefix!(zetta); "ZN", "zettanewton", "zettanewtons";
     exanewton: prefix!(exa); "EN", "exanewton", "exanewtons";
@@ -1017,7 +1017,7 @@ quantity! {
 
 quantity! {
     /// Frequency (base unit hertz, s⁻¹).
-    frequency: Frequency = Quantity<s<-1>>;
+    frequency: Frequency = Q<s<-1>>;
     yottahertz: prefix!(yotta); "YHz", "yottahertz", "yottahertz";
     zettahertz: prefix!(zetta); "ZHz", "zettahertz", "zettahertz";
     exahertz: prefix!(exa); "EHz", "exahertz", "exahertz";
@@ -1048,7 +1048,7 @@ quantity! {
 
 quantity! {
     /// Frequency drift (base unit hertz per second, s⁻²).
-    frequency_drift: FrequencyDrift = Quantity<s<-2>>;
+    frequency_drift: FrequencyDrift = Q<s<-2>>;
     terahertz_per_second: prefix!(tera) / prefix!(none); "THz/s", "terahertz per second", "terahertz per second";
     gigahertz_per_second: prefix!(giga) / prefix!(none); "GHz/s", "gigahertz per second", "gigahertz per second";
     megahertz_per_second: prefix!(mega) / prefix!(none); "MHz/s", "megahertz per second", "megahertz per second";
@@ -1058,14 +1058,14 @@ quantity! {
 
 quantity! {
     /// Standard gravitational parameter μ = GM (base unit cubic meter per second squared, m³ · s⁻²).
-    gravitational_parameter: GravitationalParameter = Quantity<m<3, s<-2>>>;
+    gravitational_parameter: GravitationalParameter = Q<m<3, s<-2>>>;
     cubic_meter_per_second_squared: prefix!(none); "m³/s²", "cubic meter per second squared", "cubic meters per second squared";
     cubic_kilometer_per_second_squared: prefix!(kilo) * prefix!(kilo) * prefix!(kilo); "km³/s²", "cubic kilometer per second squared", "cubic kilometers per second squared";
 }
 
 quantity! {
     /// Heat capacity (base unit joule per kelvin, kg · m² · s⁻² · K⁻¹).
-    heat_capacity: HeatCapacity = Quantity<m<2, kg<1, s<-2, K<-1>>>>>;
+    heat_capacity: HeatCapacity = Q<m<2, kg<1, s<-2, K<-1>>>>>;
     yottagram_square_meter_per_second_squared_kelvin: prefix!(yotta) / prefix!(kilo); "Yg · m²/(s² · K)", "yottagram square meter per second squared kelvin", "yottagram square meters per second squared kelvin";
     zettagram_square_meter_per_second_squared_kelvin: prefix!(zetta) / prefix!(kilo); "Zg · m²/(s² · K)", "zettagram square meter per second squared kelvin", "zettagram square meters per second squared kelvin";
     exagram_square_meter_per_second_squared_kelvin: prefix!(exa) / prefix!(kilo); "Eg · m²/(s² · K)", "exagram square meter per second squared kelvin", "exagram square meters per second squared kelvin";
@@ -1119,7 +1119,7 @@ quantity! {
 
 quantity! {
     /// Heat flux density (base unit watt per square meter, kg · s⁻³).
-    heat_flux_density: HeatFluxDensity = Quantity<kg<1, s<-3>>>;
+    heat_flux_density: HeatFluxDensity = Q<kg<1, s<-3>>>;
     yottawatt_per_square_meter: prefix!(yotta); "YW/m²", "yottawatt per square meter", "yottawatts per square meter";
     zettawatt_per_square_meter: prefix!(zetta); "ZW/m²", "zettawatt per square meter", "zettawatts per square meter";
     exawatt_per_square_meter: prefix!(exa); "EW/m²", "exawatt per square meter", "exawatts per square meter";
@@ -1147,7 +1147,7 @@ quantity! {
 
 quantity! {
     /// Heat transfer (base unit watt per square meter kelvin, kg · s⁻³ · K⁻¹).
-    heat_transfer: HeatTransfer = Quantity<kg<1, s<-3, K<-1>>>>;
+    heat_transfer: HeatTransfer = Q<kg<1, s<-3, K<-1>>>>;
     yottagram_per_second_cubed_kelvin: prefix!(yotta) / prefix!(kilo); "Yg/(s³ · K)", "yottagram per second cubed kelvin", "yottagrams per second cubed kelvin";
     zettagram_per_second_cubed_kelvin: prefix!(zetta) / prefix!(kilo); "Zg/(s³ · K)", "zettagram per second cubed kelvin", "zettagrams per second cubed kelvin";
     exagram_per_second_cubed_kelvin: prefix!(exa) / prefix!(kilo); "Eg/(s³ · K)", "exagram per second cubed kelvin", "exagrams per second cubed kelvin";
@@ -1213,7 +1213,7 @@ quantity! {
 
 quantity! {
     /// Illuminance (base unit lux, cd · sr · m⁻²).
-    illuminance: Illuminance = Quantity<m<-2, cd>, IlluminanceKind>;
+    illuminance: Illuminance = Q<m<-2, cd>, IlluminanceKind>;
     yottalux: prefix!(yotta); "Ylx", "yottalux", "yottalux";
     zettalux: prefix!(zetta); "Zlx", "zettalux", "zettalux";
     exalux: prefix!(exa); "Elx", "exalux", "exalux";
@@ -1241,7 +1241,7 @@ quantity! {
 
 quantity! {
     /// Inductance (base unit henry, m² · kg · s⁻² · A⁻²).
-    inductance: Inductance = Quantity<m<2, kg<1, s<-2, A<-2>>>>>;
+    inductance: Inductance = Q<m<2, kg<1, s<-2, A<-2>>>>>;
     yottahenry: prefix!(yotta); "YH", "yottahenry", "yottahenries";
     zettahenry: prefix!(zetta); "ZH", "zettahenry", "zettahenries";
     exahenry: prefix!(exa); "EH", "exahenry", "exahenries";
@@ -1269,7 +1269,7 @@ quantity! {
 
 quantity! {
     /// Information (dimensionless quantity).
-    information: Information = Quantity<(), InformationKind>;
+    information: Information = Q<(), InformationKind>;
     yobibit: prefix!(yobi) / 8.0; "Yib", "yobibit", "yobibits";
     yottabit: prefix!(yotta) / 8.0; "Yb", "yottabit", "yottabits";
     zebibit: prefix!(zebi) / 8.0; "Zib", "zebibit", "zebibits";
@@ -1316,7 +1316,7 @@ quantity! {
 
 quantity! {
     /// Information rate (base unit byte per second, s⁻¹).
-    information_rate: InformationRate = Quantity<s<-1>, InformationKind>;
+    information_rate: InformationRate = Q<s<-1>, InformationKind>;
     yobibit_per_second: prefix!(yobi) * prefix!(none) / 8.0; "Yib/s", "yobibit per second", "yobibits per second";
     yottabit_per_second: prefix!(yotta) * prefix!(none) / 8.0; "Yb/s", "yottabit per second", "yottabits per second";
     zebibit_per_second: prefix!(zebi) * prefix!(none) / 8.0; "Zib/s", "zebibit per second", "zebibits per second";
@@ -1356,7 +1356,7 @@ quantity! {
 
 quantity! {
     /// Inverse velocity (base unit second per meter, s · m⁻¹).
-    inverse_velocity: InverseVelocity = Quantity<m<-1, s>>;
+    inverse_velocity: InverseVelocity = Q<m<-1, s>>;
     yottasecond_per_meter: prefix!(yotta); "Ys/m", "yottasecond per meter", "yottaseconds per meter";
     zettasecond_per_meter: prefix!(zetta); "Zs/m", "zettasecond per meter", "zettaseconds per meter";
     exasecond_per_meter: prefix!(exa); "Es/m", "exasecond per meter", "exaseconds per meter";
@@ -1391,7 +1391,7 @@ quantity! {
 
 quantity! {
     /// Jerk (base unit meter per second cubed, m · s⁻³).
-    jerk: Jerk = Quantity<m<1, s<-3>>>;
+    jerk: Jerk = Q<m<1, s<-3>>>;
     yottameter_per_second_cubed: prefix!(yotta); "Ym/s³", "yottameter per second cubed", "yottameters per second cubed";
     zettameter_per_second_cubed: prefix!(zetta); "Zm/s³", "zettameter per second cubed", "zettameters per second cubed";
     exameter_per_second_cubed: prefix!(exa); "Em/s³", "exameter per second cubed", "exameters per second cubed";
@@ -1420,7 +1420,7 @@ quantity! {
 
 quantity! {
     /// Kinematic viscosity (base unit square meter per second, m² · s⁻¹).
-    kinematic_viscosity: KinematicViscosity = Quantity<m<2, s<-1>>, KinematicViscosityKind>;
+    kinematic_viscosity: KinematicViscosity = Q<m<2, s<-1>>, KinematicViscosityKind>;
     square_meter_per_second: prefix!(none); "m²/s", "square meter per second", "square meters per second";
     square_centimeter_per_second: prefix!(centi) * prefix!(centi); "cm²/s", "square centimeter per second", "square centimeters per second";
     square_millimeter_per_second: prefix!(milli) * prefix!(milli); "mm²/s", "square millimeter per second", "square millimeters per second";
@@ -1437,7 +1437,7 @@ quantity! {
 
 quantity! {
     /// Length (base unit meter, m).
-    length: Length = Quantity<m>;
+    length: Length = Q<m>;
     yottameter: prefix!(yotta); "Ym", "yottameter", "yottameters";
     zettameter: prefix!(zetta); "Zm", "zettameter", "zettameters";
     exameter: prefix!(exa); "Em", "exameter", "exameters";
@@ -1502,7 +1502,7 @@ quantity! {
 
 quantity! {
     /// Linear density of states (base unit 1 / meter joule, kg⁻¹ · m⁻³ · s²).
-    linear_density_of_states: LinearDensityOfStates = Quantity<m<-3, kg<-1, s<2>>>, ConstituentConcentrationKind>;
+    linear_density_of_states: LinearDensityOfStates = Q<m<-3, kg<-1, s<2>>>, ConstituentConcentrationKind>;
     state_per_meter_joule: prefix!(none); "1/(m · J)", "state per meter joule", "states per meter joule";
     state_per_centimeter_joule: prefix!(none) / prefix!(centi); "1/(cm · J)", "state per centimeter joule", "states per centimeter joule";
     state_per_centimeter_electronvolt: prefix!(none) / prefix!(centi) / 1.602_176_634_E-19; "1/(cm · eV)", "state per centimeter electronvolt", "states per centimeter electronvolt";
@@ -1510,7 +1510,7 @@ quantity! {
 
 quantity! {
     /// Linear mass density (base unit kilogram per meter, m⁻¹ · kg).
-    linear_mass_density: LinearMassDensity = Quantity<m<-1, kg>>;
+    linear_mass_density: LinearMassDensity = Q<m<-1, kg>>;
     kilogram_per_meter: prefix!(none); "kg/m", "kilogram per meter", "kilograms per meter";
     gram_per_kilometer: prefix!(milli) / prefix!(kilo); "g/km", "gram per kilometer", "grams per kilometer";
     gram_per_centimeter: prefix!(milli) / prefix!(centi); "g/cm", "gram per centimeter", "grams per centimeter";
@@ -1523,7 +1523,7 @@ quantity! {
 
 quantity! {
     /// Linear number density (base unit 1 per meter, m⁻¹).
-    linear_number_density: LinearNumberDensity = Quantity<m<-1>, ConstituentConcentrationKind>;
+    linear_number_density: LinearNumberDensity = Q<m<-1>, ConstituentConcentrationKind>;
     per_kilometer: prefix!(none) / prefix!(kilo); "km⁻¹", "per kilometer", "per kilometer";
     per_meter: prefix!(none); "m⁻¹", "per meter", "per meter";
     per_decimeter: prefix!(none) / prefix!(deci); "dm⁻¹", "per decimeter", "per decimeter";
@@ -1540,7 +1540,7 @@ quantity! {
 
 quantity! {
     /// Linear number rate (base unit 1 per meter second, m⁻¹ · s⁻¹).
-    linear_number_rate: LinearNumberRate = Quantity<m<-1, s<-1>>, ConstituentConcentrationKind>;
+    linear_number_rate: LinearNumberRate = Q<m<-1, s<-1>>, ConstituentConcentrationKind>;
     per_kilometer_second: prefix!(none) / prefix!(kilo); "km⁻¹ · s⁻¹", "per kilometer second", "per kilometer second";
     per_meter_second: prefix!(none); "m⁻¹ · s⁻¹", "per meter second", "per meter second";
     per_centimeter_second: prefix!(none) / prefix!(centi); "cm⁻¹ · s⁻¹", "per centimeter second", "per centimeter second";
@@ -1555,7 +1555,7 @@ quantity! {
 
 quantity! {
     /// Linear power density (base unit watt per meter, m · kg · s⁻³).
-    linear_power_density: LinearPowerDensity = Quantity<m<1, kg<1, s<-3>>>>;
+    linear_power_density: LinearPowerDensity = Q<m<1, kg<1, s<-3>>>>;
     watt_per_meter: prefix!(none); "W/m", "watt per meter", "watts per meter";
     watt_per_centimeter: prefix!(none) / prefix!(centi); "W/cm", "watt per centimeter", "watts per centimeter";
     watt_per_millimeter: prefix!(none) / prefix!(milli); "W/mm", "watt per millimeter", "watts per millimeter";
@@ -1563,7 +1563,7 @@ quantity! {
 
 quantity! {
     /// Luminance (base unit candela per square meter, cd · m⁻²).
-    luminance: Luminance = Quantity<m<-2, cd>>;
+    luminance: Luminance = Q<m<-2, cd>>;
     yottacandela_per_square_meter: prefix!(yotta); "Ycd/m²", "yottacandela per square meter", "yottacandelas per square meter";
     zettacandela_per_square_meter: prefix!(zetta); "Zcd/m²", "zettacandela per square meter", "zettacandelas per square meter";
     exacandela_per_square_meter: prefix!(exa); "Ecd/m²", "exacandela per square meter", "exacandelas per square meter";
@@ -1603,7 +1603,7 @@ quantity! {
 
 quantity! {
     /// Luminous intensity (base unit candela, cd).
-    luminous_intensity: LuminousIntensity = Quantity<cd>;
+    luminous_intensity: LuminousIntensity = Q<cd>;
     yottacandela: prefix!(yotta); "Ycd", "yottacandela", "yottacandelas";
     zettacandela: prefix!(zetta); "Zcd", "zettacandela", "zettacandelas";
     exacandela: prefix!(exa); "Ecd", "exacandela", "exacandelas";
@@ -1629,7 +1629,7 @@ quantity! {
 
 quantity! {
     /// Magnetic field strength (H field) (base unit ampere per meter, m⁻¹ · A).
-    magnetic_field_strength: MagneticFieldStrength = Quantity<m<-1, A>>;
+    magnetic_field_strength: MagneticFieldStrength = Q<m<-1, A>>;
     ampere_per_meter: prefix!(none); "A/m", "ampere per meter", "amperes per meter";
     ampere_per_centimeter: prefix!(none) / prefix!(centi); "A/cm", "ampere per centimeter", "amperes per centimeter";
     ampere_per_millimeter: prefix!(none) / prefix!(milli); "A/mm", "ampere per millimeter", "amperes per millimeter";
@@ -1639,7 +1639,7 @@ quantity! {
 
 quantity! {
     /// Magnetic flux (base unit weber, m² · kg · s⁻² · A⁻¹).
-    magnetic_flux: MagneticFlux = Quantity<m<2, kg<1, s<-2, A<-1>>>>>;
+    magnetic_flux: MagneticFlux = Q<m<2, kg<1, s<-2, A<-1>>>>>;
     yottaweber: prefix!(yotta); "YWb", "yottaweber", "yottawebers";
     zettaweber: prefix!(zetta); "ZWb", "zettaweber", "zettawebers";
     exaweber: prefix!(exa); "EWb", "exaweber", "exawebers";
@@ -1666,7 +1666,7 @@ quantity! {
 
 quantity! {
     /// Magnetic flux density (base unit tesla, kg · s⁻² · A⁻¹).
-    magnetic_flux_density: MagneticFluxDensity = Quantity<kg<1, s<-2, A<-1>>>>;
+    magnetic_flux_density: MagneticFluxDensity = Q<kg<1, s<-2, A<-1>>>>;
     yottatesla: prefix!(yotta); "YT", "yottatesla", "yottateslas";
     zettatesla: prefix!(zetta); "ZT", "zettatesla", "zettateslas";
     exatesla: prefix!(exa); "ET", "exatesla", "exateslas";
@@ -1694,7 +1694,7 @@ quantity! {
 
 quantity! {
     /// Magnetic moment (base unit ampere square meter A · m²).
-    magnetic_moment: MagneticMoment = Quantity<m<2, A>>;
+    magnetic_moment: MagneticMoment = Q<m<2, A>>;
     ampere_square_meter: prefix!(none); "A · m²", "ampere square meter", "ampere square meters";
     joule_per_tesla: prefix!(none); "J/T", "joule per tesla", "joules per tesla";
     newton_meter_per_tesla: prefix!(none); "N · m/T", "newton meter per tesla", "newton meters per tesla";
@@ -1717,14 +1717,14 @@ quantity! {
 
 quantity! {
     /// Magnetic permeability (base unit henry per meter, m · kg · s⁻² · A⁻²).
-    magnetic_permeability: MagneticPermeability = Quantity<m<1, kg<1, s<-2, A<-2>>>>>;
+    magnetic_permeability: MagneticPermeability = Q<m<1, kg<1, s<-2, A<-2>>>>>;
     henry_per_meter: prefix!(none); "H/m", "henry per meter", "henrys per meter";
     vacuum_magnetic_permeability: 1.256_637_062_12_E-6; "µ₀", "vacuum magnetic permeability", "vacuum magnetic permeability";
 }
 
 quantity! {
     /// Mass (base unit kilogram, kg).
-    mass: Mass = Quantity<kg>;
+    mass: Mass = Q<kg>;
     yottagram: prefix!(yotta) / prefix!(kilo); "Yg", "yottagram", "yottagrams";
     zettagram: prefix!(zetta) / prefix!(kilo); "Zg", "zettagram", "zettagrams";
     exagram: prefix!(exa) / prefix!(kilo); "Eg", "exagram", "exagrams";
@@ -1786,7 +1786,7 @@ quantity! {
 
 quantity! {
     /// Mass concentration (base unit kilogram per cubic meter, kg · m⁻³).
-    mass_concentration: MassConcentration = Quantity<m<-3, kg>, ConstituentConcentrationKind>;
+    mass_concentration: MassConcentration = Q<m<-3, kg>, ConstituentConcentrationKind>;
     yottagram_per_cubic_meter: prefix!(yotta) / prefix!(kilo); "Yg/m³", "yottagram per cubic meter", "yottagrams per cubic meter";
     zettagram_per_cubic_meter: prefix!(zetta) / prefix!(kilo); "Zg/m³", "zettagram per cubic meter", "zettagrams per cubic meter";
     exagram_per_cubic_meter: prefix!(exa) / prefix!(kilo); "Eg/m³", "exagram per cubic meter", "exagrams per cubic meter";
@@ -1840,7 +1840,7 @@ quantity! {
 
 quantity! {
     /// Mass density (base unit kilogram per cubic meter, kg · m⁻³).
-    mass_density: MassDensity = Quantity<m<-3, kg>>;
+    mass_density: MassDensity = Q<m<-3, kg>>;
     yottagram_per_cubic_meter: prefix!(yotta) / prefix!(kilo); "Yg/m³", "yottagram per cubic meter", "yottagrams per cubic meter";
     zettagram_per_cubic_meter: prefix!(zetta) / prefix!(kilo); "Zg/m³", "zettagram per cubic meter", "zettagrams per cubic meter";
     exagram_per_cubic_meter: prefix!(exa) / prefix!(kilo); "Eg/m³", "exagram per cubic meter", "exagrams per cubic meter";
@@ -1895,14 +1895,14 @@ quantity! {
 
 quantity! {
     ///  Mass flux (base unit kilogram per square meter second, m⁻² · kg ·  s⁻¹).
-    mass_flux: MassFlux = Quantity<m<-2, kg<1, s<-1>>>>;
+    mass_flux: MassFlux = Q<m<-2, kg<1, s<-1>>>>;
     kilogram_per_square_meter_second: prefix!(none); "kg/(m² · s)", "kilogram per square meter second", "kilograms per square meter second";
     gram_per_square_centimeter_second: prefix!(milli) / prefix!(centi) / prefix!(centi); "g/(cm² · s)", "gram per square centimeter second", "grams per square centimeter second";
 }
 
 quantity! {
     /// Mass per energy (base unit kilogram per joule, m⁻² · s²).
-    mass_per_energy: MassPerEnergy = Quantity<m<-2, s<2>>>;
+    mass_per_energy: MassPerEnergy = Q<m<-2, s<2>>>;
     teragram_per_joule: prefix!(tera) / prefix!(kilo); "Tg/J", "teragram per joule", "teragrams per joule";
     gigagram_per_joule: prefix!(giga) / prefix!(kilo); "Gg/J", "gigagram per joule", "gigagrams per joule";
     megagram_per_joule: prefix!(mega) / prefix!(kilo); "Mg/J", "megagram per joule", "megagrams per joule";
@@ -1931,7 +1931,7 @@ quantity! {
 
 quantity! {
     /// Mass rate (base unit kilogram per second, kg · s⁻¹).
-    mass_rate: MassRate = Quantity<kg<1, s<-1>>>;
+    mass_rate: MassRate = Q<kg<1, s<-1>>>;
     yottagram_per_second: prefix!(yotta) / prefix!(kilo); "Yg/s", "yottagram per second", "yottagrams per second";
     zettagram_per_second: prefix!(zetta) / prefix!(kilo); "Zg/s", "zettagram per second", "zettagrams per second";
     exagram_per_second: prefix!(exa) / prefix!(kilo); "Eg/s", "exagram per second", "exagrams per second";
@@ -1984,13 +1984,13 @@ quantity! {
 
 quantity! {
     /// Molality (base unit mole per kilogram, kg⁻¹ · mol).
-    molality: Molality = Quantity<kg<-1, mol>, ConstituentConcentrationKind>;
+    molality: Molality = Q<kg<-1, mol>, ConstituentConcentrationKind>;
     mole_per_kilogram: prefix!(none); "mol/kg", "mole per kilogram", "moles per kilogram";
 }
 
 quantity! {
     /// Molar concentration (base unit mole per cubic meter, mol · m⁻³).
-    molar_concentration: MolarConcentration = Quantity<m<-3, mol>, ConstituentConcentrationKind>;
+    molar_concentration: MolarConcentration = Q<m<-3, mol>, ConstituentConcentrationKind>;
     yottamole_per_cubic_meter: prefix!(yotta); "Ymol/m³", "yottamole per cubic meter", "yottamoles per cubic meter";
     zettamole_per_cubic_meter: prefix!(zetta); "Zmol/m³", "zettamole per cubic meter", "zettamoles per cubic meter";
     examole_per_cubic_meter: prefix!(exa); "Emol/m³", "examole per cubic meter", "examoles per cubic meter";
@@ -2049,7 +2049,7 @@ quantity! {
 
 quantity! {
     /// Molar energy (base unit joule per mole, kg · m² · s⁻² · mol⁻¹).
-    molar_energy: MolarEnergy = Quantity<m<2, kg<1, s<-2, mol<-1>>>>>;
+    molar_energy: MolarEnergy = Q<m<2, kg<1, s<-2, mol<-1>>>>>;
     kilogram_square_meter_per_second_squared_mole: prefix!(kilo) / prefix!(kilo); "kg · m²/(s² · mol)", "kilogram square meter per second squared mole", "kilograms square meter per second squared mole";
     yottajoule_per_mole: prefix!(yotta); "YJ/mol", "yottajoule per mole", "yottajoules per mole";
     zettajoule_per_mole: prefix!(zetta); "ZJ/mol", "zettajoule per mole", "zettajoules per mole";
@@ -2110,13 +2110,13 @@ quantity! {
 
 quantity! {
     /// Molar flux (base unit mole per square meter second, m⁻² · s⁻¹ · mol).
-    molar_flux: MolarFlux = Quantity<m<-2, s<-1, mol>>>;
+    molar_flux: MolarFlux = Q<m<-2, s<-1, mol>>>;
     mole_per_square_meter_second: prefix!(none); "mol/(m² · s)", "mole per square meter second", "moles per square meter second";
 }
 
 quantity! {
     /// Molar heat capacity (base unit joule per kelvin mole, m² · kg · s⁻² · K⁻¹ · mol⁻¹).
-    molar_heat_capacity: MolarHeatCapacity = Quantity<m<2, kg<1, s<-2, K<-1, mol<-1>>>>>>;
+    molar_heat_capacity: MolarHeatCapacity = Q<m<2, kg<1, s<-2, K<-1, mol<-1>>>>>>;
     yottajoule_per_kelvin_mole: prefix!(yotta); "YJ/(K · mol)", "yottajoule per kelvin mole", "yottajoules per kelvin mole";
     zettajoule_per_kelvin_mole: prefix!(zetta); "ZJ/(K · mol)", "zettajoule per kelvin mole", "zettajoules per kelvin mole";
     exajoule_per_kelvin_mole: prefix!(exa); "EJ/(K · mol)", "exajoule per kelvin mole", "exajoules per kelvin mole";
@@ -2158,7 +2158,7 @@ quantity! {
 
 quantity! {
     /// Molar mass (base unit kilogram per mole, kg · mol⁻¹).
-    molar_mass: MolarMass = Quantity<kg<1, mol<-1>>>;
+    molar_mass: MolarMass = Q<kg<1, mol<-1>>>;
     yottagram_per_mole: prefix!(yotta) / prefix!(kilo); "Yg/mol", "yottagram per mole", "yottagrams per mole";
     zettagram_per_mole: prefix!(zetta) / prefix!(kilo); "Zg/mol", "zettagram per mole", "zettagrams per mole";
     exagram_per_mole: prefix!(exa) / prefix!(kilo); "Eg/mol", "exagram per mole", "exagrams per mole";
@@ -2184,7 +2184,7 @@ quantity! {
 
 quantity! {
     /// Molar radioactivity (base unit becquerel per mole, s⁻¹ · mol⁻¹).
-    molar_radioactivity: MolarRadioactivity = Quantity<s<-1, mol<-1>>, ConstituentConcentrationKind>;
+    molar_radioactivity: MolarRadioactivity = Q<s<-1, mol<-1>>, ConstituentConcentrationKind>;
     becquerel_per_mole: prefix!(none); "Bq/mol", "becquerel per mole", "becquerels per mole";
     curie_per_mole: 3.7_E10; "Ci/mol", "curie per mole", "curies per mole";
     disintegrations_per_minute_per_mole: 1.0 / 6.0_E1; "dpm/mol", "disintegration per minute per mole", "disintegrations per minute per mole";
@@ -2192,7 +2192,7 @@ quantity! {
 
 quantity! {
     /// Molar volume (base unit cubic meter per mole, m³ · mol⁻¹).
-    molar_volume: MolarVolume = Quantity<m<3, mol<-1>>>;
+    molar_volume: MolarVolume = Q<m<3, mol<-1>>>;
     cubic_meter_per_mole: prefix!(none); "m³/mol", "cubic meter per mole", "cubic meters per mole";
     cubic_decimeter_per_mole: prefix!(deci) * prefix!(deci) * prefix!(deci); "dm³/mol", "cubic decimeter per mole", "cubic decimeters per mole";
     cubic_centimeter_per_mole: prefix!(centi) * prefix!(centi) * prefix!(centi); "cm³/mol", "cubic centimeter per mole", "cubic centimeters per mole";
@@ -2203,14 +2203,14 @@ quantity! {
 
 quantity! {
     /// Moment of inertia (base unit kilogram square meter, kg · m² ).
-    moment_of_inertia: MomentOfInertia = Quantity<m<2, kg>>;
+    moment_of_inertia: MomentOfInertia = Q<m<2, kg>>;
     kilogram_square_meter: prefix!(none); "kg · m²", "kilogram square meter", "kilogram square meters";
     dalton_square_angstrom: 1.660_539_066_60_E-27 * 1_E-20; "Da · Å²", "dalton square ångström", "dalton square ångströms";
 }
 
 quantity! {
     /// Momentum (base unit kilogram meter per second, kg · m · s⁻¹).
-    momentum: Momentum = Quantity<m<1, kg<1, s<-1>>>>;
+    momentum: Momentum = Q<m<1, kg<1, s<-1>>>>;
     yottagram_meter_per_second: prefix!(yotta) / prefix!(kilo); "Yg · m/s", "yottagram meter per second", "yottagram meters per second";
     zettagram_meter_per_second: prefix!(zetta) / prefix!(kilo); "Zg · m/s", "zettagram meter per second", "zettagram meters per second";
     exagram_meter_per_second: prefix!(exa) / prefix!(kilo); "Eg · m/s", "exagram meter per second", "exagram meters per second";
@@ -2264,7 +2264,7 @@ quantity! {
 
 quantity! {
     /// Power (base unit watt, m² · kg · s⁻³).
-    power: Power = Quantity<m<2, kg<1, s<-3>>>>;
+    power: Power = Q<m<2, kg<1, s<-3>>>>;
     yottawatt: prefix!(yotta); "YW", "yottawatt", "yottawatts";
     zettawatt: prefix!(zetta); "ZW", "zettawatt", "zettawatts";
     exawatt: prefix!(exa); "EW", "exawatt", "exawatts";
@@ -2300,7 +2300,7 @@ quantity! {
 
 quantity! {
     /// Power rate (base unit watt per second, m² · kg · s⁻⁴).
-    power_rate: PowerRate = Quantity<m<2, kg<1, s<-4>>>>;
+    power_rate: PowerRate = Q<m<2, kg<1, s<-4>>>>;
     yottawatt_per_second: prefix!(yotta); "YW/s", "yottawatt per second", "yottawatts per second";
     zettawatt_per_second: prefix!(zetta); "ZW/s", "zettawatt per second", "zettawatts per second";
     exawatt_per_second: prefix!(exa); "EW/s", "exawatt per second", "exawatts per second";
@@ -2334,7 +2334,7 @@ quantity! {
 
 quantity! {
     /// Pressure (base unit pascal, kg · m⁻¹ · s⁻²).
-    pressure: Pressure = Quantity<m<-1, kg<1, s<-2>>>>;
+    pressure: Pressure = Q<m<-1, kg<1, s<-2>>>>;
     yottapascal: prefix!(yotta); "YPa", "yottapascal", "yottapascals";
     zettapascal: prefix!(zetta); "ZPa", "zettapascal", "zettapascals";
     exapascal: prefix!(exa); "EPa", "exapascal", "exapascals";
@@ -2392,7 +2392,7 @@ quantity! {
 
 quantity! {
     /// Radiant exposure (base unit joule per square meter, kg · s⁻²).
-    radiant_exposure: RadiantExposure = Quantity<kg<1, s<-2>>>;
+    radiant_exposure: RadiantExposure = Q<kg<1, s<-2>>>;
     yottajoule_per_square_meter: prefix!(yotta); "YJ/m²", "yottajoule per square meter", "yottajoules per square meter";
     zettajoule_per_square_meter: prefix!(zetta); "ZJ/m²", "zettajoule per square meter", "zettajoules per square meter";
     exajoule_per_square_meter: prefix!(exa); "EJ/m²", "exajoule per square meter", "exajoules per square meter";
@@ -2441,7 +2441,7 @@ quantity! {
 
 quantity! {
     /// Radioactivity (base unit becquerel, s⁻¹).
-    radioactivity: Radioactivity = Quantity<s<-1>, ConstituentConcentrationKind>;
+    radioactivity: Radioactivity = Q<s<-1>, ConstituentConcentrationKind>;
     yottabecquerel: prefix!(yotta); "YBq", "yottabecquerel", "yottabecquerels";
     zettabecquerel: prefix!(zetta); "ZBq", "zettabecquerel", "zettabecquerels";
     exabecquerel: prefix!(exa); "EBq", "exabecquerel", "exabecquerels";
@@ -2468,7 +2468,7 @@ quantity! {
 
 quantity! {
     /// Ratio (dimensionless quantity).
-    ratio: Ratio = Quantity;
+    ratio: Ratio = Q;
     ratio: 1.0; "", "", "";
     part_per_hundred: 1.0_E-2; "parts per hundred", "part per hundred", "parts per hundred";
     percent: 1.0_E-2; "%", "percent", "percent";
@@ -2484,7 +2484,7 @@ quantity! {
 
 quantity! {
     /// Reciprocal length (base unit reciprocal meter, m⁻¹).
-    reciprocal_length: ReciprocalLength = Quantity<m<-1>>;
+    reciprocal_length: ReciprocalLength = Q<m<-1>>;
     reciprocal_kilometer: prefix!(none) / prefix!(kilo); "km⁻¹", "reciprocal kilometer", "reciprocal kilometers";
     reciprocal_meter: prefix!(none); "m⁻¹", "reciprocal meter", "reciprocal meters";
     reciprocal_decimeter: prefix!(none) / prefix!(deci); "dm⁻¹", "reciprocal decimeter", "reciprocal decimeters";
@@ -2499,7 +2499,7 @@ quantity! {
 
 quantity! {
     /// Solid angle (dimensionless quantity).
-    solid_angle: SolidAngle = Quantity<(), SolidAngleKind>;
+    solid_angle: SolidAngle = Q<(), SolidAngleKind>;
     steradian: 1.0_E0; "sr", "steradian", "steradians";
     spat: 1.256_637_061_435_917_3_E1; "sp", "spat", "spats";
     square_degree: 3.046_174_197_867_086_E-4; "°²", "square degree", "square degrees";
@@ -2509,14 +2509,14 @@ quantity! {
 
 quantity! {
     /// Specific angular momentum h = r × v (base unit square meter per second, m² · s⁻¹).
-    specific_angular_momentum: SpecificAngularMomentum = Quantity<m<2, s<-1>>>;
+    specific_angular_momentum: SpecificAngularMomentum = Q<m<2, s<-1>>>;
     square_meter_per_second: prefix!(none); "m²/s", "square meter per second", "square meters per second";
     square_kilometer_per_second: prefix!(kilo) * prefix!(kilo); "km²/s", "square kilometer per second", "square kilometers per second";
 }
 
 quantity! {
     /// Specific area (base unit square meter per kilogram, m² · kg⁻¹).
-    specific_area: SpecificArea = Quantity<m<2, kg<-1>>>;
+    specific_area: SpecificArea = Q<m<2, kg<-1>>>;
     square_meter_per_kilogram: prefix!(none); "m²/kg", "square meter per kilogram", "square meters per kilogram";
     square_centimeter_per_kilogram: prefix!(centi) * prefix!(centi); "cm²/kg", "square centimeter per kilogram", "square centimeters per kilogram";
     square_meter_per_gram: prefix!(none) / prefix!(milli); "m²/g", "square meter per gram", "square meters per gram";
@@ -2525,7 +2525,7 @@ quantity! {
 
 quantity! {
     /// Specific heat capacity (base unit joule per kilogram kelvin, m² · s⁻² · K⁻¹).
-    specific_heat_capacity: SpecificHeatCapacity = Quantity<m<2, s<-2, K<-1>>>>;
+    specific_heat_capacity: SpecificHeatCapacity = Q<m<2, s<-2, K<-1>>>>;
     square_kilometer_per_second_squared_kelvin: prefix!(kilo) * prefix!(kilo); "km²/(s² · K)", "square kilometer per second squared kelvin", "square kilometers per second squared kelvin";
     square_meter_per_second_squared_kelvin: prefix!(none); "m²/(s² · K)", "square meter per second squared kelvin", "square meters per second squared kelvin";
     square_centimeter_per_second_squared_kelvin: prefix!(centi) * prefix!(centi); "cm²/(s² · K)", "square centimeter per second squared kelvin", "square centimeters per second squared kelvin";
@@ -2570,7 +2570,7 @@ quantity! {
 
 quantity! {
     /// Specific power (base unit watt per kilogram, m² · s⁻³).
-    specific_power: SpecificPower = Quantity<m<2, s<-3>>>;
+    specific_power: SpecificPower = Q<m<2, s<-3>>>;
     yottawatt_per_kilogram: prefix!(yotta); "YW/kg", "yottawatt per kilogram", "yottawatts per kilogram";
     zettawatt_per_kilogram: prefix!(zetta); "ZW/kg", "zettawatt per kilogram", "zettawatts per kilogram";
     exawatt_per_kilogram: prefix!(exa); "EW/kg", "exawatt per kilogram", "exawatts per kilogram";
@@ -2607,7 +2607,7 @@ quantity! {
 
 quantity! {
     /// Specific radioactivity (base unit becquerel per kilogram, kg⁻¹ · s⁻¹).
-    specific_radioactivity: SpecificRadioactivity = Quantity<kg<-1, s<-1>>, ConstituentConcentrationKind>;
+    specific_radioactivity: SpecificRadioactivity = Q<kg<-1, s<-1>>, ConstituentConcentrationKind>;
     becquerel_per_kilogram: prefix!(none); "Bq/kg", "becquerel per kilogram", "becquerels per kilogram";
     curie_per_kilogram: 3.7_E10; "Ci/kg", "curie per kilogram", "curie per kilogram";
     disintegrations_per_minute_per_kilogram: 1.0 / 6.0_E1; "dpm/kg", "disintegration per minute per kilogram", "disintegrations per minute per kilogram";
@@ -2615,7 +2615,7 @@ quantity! {
 
 quantity! {
     /// Specific volume (base unit cubic meter per kilogram, m³ · kg⁻¹).
-    specific_volume: SpecificVolume = Quantity<m<3, kg<-1>>>;
+    specific_volume: SpecificVolume = Q<m<3, kg<-1>>>;
     cubic_meter_per_yottagram: prefix!(kilo) / prefix!(yotta); "m³/Yg", "cubic meter per yottagram", "cubic meters per yottagram";
     cubic_meter_per_zettagram: prefix!(kilo) / prefix!(zetta); "m³/Zg", "cubic meter per zettagram", "cubic meters per zettagram";
     cubic_meter_per_exagram: prefix!(kilo) / prefix!(exa); "m³/Eg", "cubic meter per exagram", "cubic meters per exagram";
@@ -2671,7 +2671,7 @@ quantity! {
 
 quantity! {
     /// Surface electric current density (base unit ampere per meter, m⁻¹ · A).
-    surface_electric_current_density: SurfaceElectricCurrentDensity = Quantity<m<-1, A>, ConstituentConcentrationKind>;
+    surface_electric_current_density: SurfaceElectricCurrentDensity = Q<m<-1, A>, ConstituentConcentrationKind>;
     ampere_per_meter: prefix!(none); "A/m", "ampere per meter", "amperes per meter";
     ampere_per_centimeter: prefix!(none) / prefix!(centi); "A/cm", "ampere per centimeter", "amperes per centimeter";
     ampere_per_millimeter: prefix!(none) / prefix!(milli); "A/mm", "ampere per millimeter", "amperes per millimeter";
@@ -2680,7 +2680,7 @@ quantity! {
 
 quantity! {
     /// Surface tension (base unit newton per meter, kg · s⁻²).
-    surface_tension: SurfaceTension = Quantity<kg<1, s<-2>>, SurfaceTensionKind>;
+    surface_tension: SurfaceTension = Q<kg<1, s<-2>>, SurfaceTensionKind>;
     yottanewton_per_meter: prefix!(yotta); "YN/m", "yottanewton per meter", "yottanewtons per meter";
     zettanewton_per_meter: prefix!(zetta); "ZN/m", "zettanewton per meter", "zettanewtons per meter";
     exanewton_per_meter: prefix!(exa); "EN/m", "exanewton per meter", "exanewtons per meter";
@@ -2714,7 +2714,7 @@ quantity! {
 
 quantity! {
     /// Temperature coefficient (base unit 1 / kelvin, K⁻¹).
-    temperature_coefficient: TemperatureCoefficient = Quantity<K<-1>>;
+    temperature_coefficient: TemperatureCoefficient = Q<K<-1>>;
     per_kelvin: prefix!(none); "K⁻¹", "per kelvin", "per kelvin";
     ppm_per_kelvin: 1E-6; "ppm/K", "ppm per kelvin", "ppm per kelvin";
     ppm_per_degree_celsius: 1E-6; "ppm/°C", "ppm per degree Celsius", "ppm per degree Celsius";
@@ -2722,7 +2722,7 @@ quantity! {
 
 quantity! {
     /// Temperature gradient (base unit kelvin per meter, m⁻¹ · K).
-    temperature_gradient: TemperatureGradient = Quantity<m<-1, K>>;
+    temperature_gradient: TemperatureGradient = Q<m<-1, K>>;
     kelvin_per_kilometer: prefix!(none) / prefix!(kilo); "K/km", "kelvin per kilometer", "kelvins per kilometer";
     kelvin_per_hectometer: prefix!(none) / prefix!(hecto); "K/hm", "kelvin per hectometer", "kelvins per hectometer";
     kelvin_per_meter: prefix!(none); "K/m", "kelvin per meter", "kelvins per meter";
@@ -2733,7 +2733,7 @@ quantity! {
 
 quantity! {
     /// Temperature interval (base unit kelvin, K).
-    temperature_interval: TemperatureInterval = Quantity<K>;
+    temperature_interval: TemperatureInterval = Q<K>;
     yottakelvin: prefix!(yotta); "YK", "yottakelvin", "yottakelvins";
     zettakelvin: prefix!(zetta); "ZK", "zettakelvin", "zettakelvins";
     exakelvin: prefix!(exa); "EK", "exakelvin", "exakelvins";
@@ -2762,7 +2762,7 @@ quantity! {
 
 quantity! {
     /// Thermal conductance (base unit watt per kelvin, kg · m² · s⁻³ · K⁻¹).
-    thermal_conductance: ThermalConductance = Quantity<m<2, kg<1, s<-3, K<-1>>>>>;
+    thermal_conductance: ThermalConductance = Q<m<2, kg<1, s<-3, K<-1>>>>>;
     yottagram_meter_squared_per_second_cubed_kelvin: prefix!(yotta) / prefix!(kilo); "Yg · m²/(s³ · K)", "yottagram meter squared per second cubed kelvin", "yottagrams meter squared per second cubed kelvin";
     zettagram_meter_squared_per_second_cubed_kelvin: prefix!(zetta) / prefix!(kilo); "Zg · m²/(s³ · K)", "zettagram meter squared per second cubed kelvin", "zettagrams meter squared per second cubed kelvin";
     exagram_meter_squared_per_second_cubed_kelvin: prefix!(exa) / prefix!(kilo); "Eg · m²/(s³ · K)", "exagram meter squared per second cubed kelvin", "exagrams meter squared per second cubed kelvin";
@@ -2813,7 +2813,7 @@ quantity! {
 
 quantity! {
     /// Thermal conductivity (base unit watt per meter kelvin, kg · m · s⁻³ · K⁻¹).
-    thermal_conductivity: ThermalConductivity = Quantity<m<1, kg<1, s<-3, K<-1>>>>>;
+    thermal_conductivity: ThermalConductivity = Q<m<1, kg<1, s<-3, K<-1>>>>>;
     yottagram_meter_per_second_cubed_kelvin: prefix!(yotta) / prefix!(kilo); "Yg · m/(s³ · K)", "yottagram meter per second cubed kelvin", "yottagrams meter per second cubed kelvin";
     zettagram_meter_per_second_cubed_kelvin: prefix!(zetta) / prefix!(kilo); "Zg · m/(s³ · K)", "zettagram meter per second cubed kelvin", "zettagrams meter per second cubed kelvin";
     exagram_meter_per_second_cubed_kelvin: prefix!(exa) / prefix!(kilo); "Eg · m/(s³ · K)", "exagram meter per second cubed kelvin", "exagrams meter per second cubed kelvin";
@@ -2864,7 +2864,7 @@ quantity! {
 
 quantity! {
     /// Thermal resistance (base unit kelvin per watt, kg⁻¹ · m⁻² · s³ · K).
-    thermal_resistance: ThermalResistance = Quantity<m<-2, kg<-1, s<3, K>>>>;
+    thermal_resistance: ThermalResistance = Q<m<-2, kg<-1, s<3, K>>>>;
     kelvin_per_yottawatt: prefix!(none) / prefix!(yotta); "K/YW", "kelvin per yottawatt", "kelvins per yottawatt";
     kelvin_per_zettawatt: prefix!(none) / prefix!(zetta); "K/ZW", "kelvin per zettawatt", "kelvins per zettawatt";
     kelvin_per_exawatt: prefix!(none) / prefix!(exa); "K/EW", "kelvin per exawatt", "kelvins per exawatt";
@@ -2890,7 +2890,7 @@ quantity! {
 
 quantity! {
     /// Thermodynamic temperature (base unit kelvin, K).
-    thermodynamic_temperature: ThermodynamicTemperature = Quantity<K, TemperatureKind>;
+    thermodynamic_temperature: ThermodynamicTemperature = Q<K, TemperatureKind>;
     yottakelvin: prefix!(yotta); "YK", "yottakelvin", "yottakelvins";
     zettakelvin: prefix!(zetta); "ZK", "zettakelvin", "zettakelvins";
     exakelvin: prefix!(exa); "EK", "exakelvin", "exakelvins";
@@ -2919,7 +2919,7 @@ quantity! {
 
 quantity! {
     /// Time (base unit second, s).
-    time: Time = Quantity<s>;
+    time: Time = Q<s>;
     yottasecond: prefix!(yotta); "Ys", "yottasecond", "yottaseconds";
     zettasecond: prefix!(zetta); "Zs", "zettasecond", "zettaseconds";
     exasecond: prefix!(exa); "Es", "exasecond", "exaseconds";
@@ -2959,7 +2959,7 @@ quantity! {
     /// the distance from a fixed reference point. This library does not capture this dependency.
     /// As a consequence, there are *no compile time guarantees that only moments of the same frame
     /// can be combined*.
-    torque: Torque = Quantity<m<2, kg<1, s<-2>>>, AngleKind>;
+    torque: Torque = Q<m<2, kg<1, s<-2>>>, AngleKind>;
     yottanewton_meter: prefix!(yotta); "YN · m", "yottanewton meter", "yottanewton meters";
     zettanewton_meter: prefix!(zetta); "ZN · m", "zettanewton meter", "zettanewton meters";
     exanewton_meter: prefix!(exa); "EN · m", "exanewton meter", "exanewton meters";
@@ -3011,7 +3011,7 @@ quantity! {
 
 quantity! {
     /// Velocity (base unit meter per second, m · s⁻¹).
-    velocity: Velocity = Quantity<m<1, s<-1>>>;
+    velocity: Velocity = Q<m<1, s<-1>>>;
     yottameter_per_second: prefix!(yotta); "Ym/s", "yottameter per second", "yottameters per second";
     zettameter_per_second: prefix!(zetta); "Zm/s", "zettameter per second", "zettameters per second";
     exameter_per_second: prefix!(exa); "Em/s", "exameter per second", "exameters per second";
@@ -3051,7 +3051,7 @@ quantity! {
 
 quantity! {
     /// Volume (base unit cubic meter, m³).
-    volume: Volume = Quantity<m<3>>;
+    volume: Volume = Q<m<3>>;
     cubic_yottameter: prefix!(yotta) * prefix!(yotta) * prefix!(yotta); "Ym³", "cubic yottameter", "cubic yottameters";
     cubic_zettameter: prefix!(zetta) * prefix!(zetta) * prefix!(zetta); "Zm³", "cubic zettameter", "cubic zettameters";
     cubic_exameter: prefix!(exa) * prefix!(exa) * prefix!(exa); "Em³", "cubic exameter", "cubic exameters";
@@ -3135,7 +3135,7 @@ quantity! {
 
 quantity! {
     /// Volume rate (base unit cubic meter per second, m³ · s⁻¹).
-    volume_rate: VolumeRate = Quantity<m<3, s<-1>>>;
+    volume_rate: VolumeRate = Q<m<3, s<-1>>>;
     cubic_yottameter_per_second: prefix!(yotta) * prefix!(yotta) * prefix!(yotta); "Ym³/s", "cubic yottameter per second", "cubic yottameters per second";
     cubic_zettameter_per_second: prefix!(zetta) * prefix!(zetta) * prefix!(zetta); "Zm³/s", "cubic zettameter per second", "cubic zettameters per second";
     cubic_exameter_per_second: prefix!(exa) * prefix!(exa) * prefix!(exa); "Em³/s", "cubic exameter per second", "cubic exameters per second";
@@ -3214,7 +3214,7 @@ quantity! {
 
 quantity! {
     /// Volumetric density of states (base unit 1 / cubic meter joule, kg⁻¹ · m⁻⁵ · s²).
-    volumetric_density_of_states: VolumetricDensityOfStates = Quantity<m<-5, kg<-1, s<2>>>, ConstituentConcentrationKind>;
+    volumetric_density_of_states: VolumetricDensityOfStates = Q<m<-5, kg<-1, s<2>>>, ConstituentConcentrationKind>;
     state_per_cubic_meter_joule: prefix!(none); "1/(m³ · J)", "state per cubic meter joule", "states per cubic meter joule";
     state_per_cubic_centimeter_joule: prefix!(none) / prefix!(centi) / prefix!(centi) / prefix!(centi); "1/(cm³ · J)", "state per cubic centimeter joule", "states per cubic centimeter joule";
     state_per_cubic_centimeter_electronvolt: prefix!(none) / prefix!(centi) / prefix!(centi) / prefix!(centi) / 1.602_176_634_E-19; "1/(cm³ · eV)", "state per cubic centimeter electronvolt", "states per cubic centimeter electronvolt";
@@ -3222,14 +3222,14 @@ quantity! {
 
 quantity! {
     /// Volumetric heat capacity (base unit joule per cubic meter kelvin, m⁻¹ · kg · s⁻² · K⁻¹).
-    volumetric_heat_capacity: VolumetricHeatCapacity = Quantity<m<-1, kg<1, s<-2, K<-1>>>>>;
+    volumetric_heat_capacity: VolumetricHeatCapacity = Q<m<-1, kg<1, s<-2, K<-1>>>>>;
     joule_per_cubic_meter_kelvin: prefix!(none); "J/(m³ · K)", "joule per cubic meter kelvin", "joules per cubic meter kelvin";
     calorie_per_cubic_meter_kelvin: 4.184_E0; "cal/(m³ · K)", "calorie per cubic meter kelvin", "calories per cubic meter kelvin";
 }
 
 quantity! {
     /// Volumetric number density (base unit 1 per cubic meter, m⁻³).
-    volumetric_number_density: VolumetricNumberDensity = Quantity<m<-3>, ConstituentConcentrationKind>;
+    volumetric_number_density: VolumetricNumberDensity = Q<m<-3>, ConstituentConcentrationKind>;
     per_cubic_kilometer: prefix!(none) / prefix!(kilo) / prefix!(kilo) / prefix!(kilo); "km⁻³", "per cubic kilometer", "per cubic kilometer";
     per_cubic_meter: prefix!(none); "m⁻³", "per cubic meter", "per cubic meter";
     per_cubic_decimeter: prefix!(none) / prefix!(deci) / prefix!(deci) / prefix!(deci); "dm⁻³", "per cubic decimeter", "per cubic decimeter";
@@ -3251,7 +3251,7 @@ quantity! {
 
 quantity! {
     /// Volumetric number rate (base unit 1 per cubic meter second, m⁻³ · s⁻¹).
-    volumetric_number_rate: VolumetricNumberRate = Quantity<m<-3, s<-1>>, ConstituentConcentrationKind>;
+    volumetric_number_rate: VolumetricNumberRate = Q<m<-3, s<-1>>, ConstituentConcentrationKind>;
     per_cubic_meter_second: prefix!(none); "m⁻³ · s⁻¹", "per cubic meter second", "per cubic meter second";
     per_cubic_centimeter_second: prefix!(none) / prefix!(centi) / prefix!(centi) / prefix!(centi); "cm⁻³ · s⁻¹", "per cubic centimeter second", "per cubic centimeter second";
     per_cubic_millimeter_second: prefix!(none) / prefix!(milli) / prefix!(milli) / prefix!(milli); "mm⁻³ · s⁻¹", "per cubic millimeter second", "per cubic millimeter second";
@@ -3272,7 +3272,7 @@ quantity! {
 
 quantity! {
     /// Volumetric power density (base unit watt per cubic meter, m⁻¹ · kg · s⁻³).
-    volumetric_power_density: VolumetricPowerDensity = Quantity<m<-1, kg<1, s<-3>>>>;
+    volumetric_power_density: VolumetricPowerDensity = Q<m<-1, kg<1, s<-3>>>>;
     watt_per_cubic_meter: prefix!(none); "W/m³", "watt per cubic meter", "watts per cubic meter";
     watt_per_cubic_centimeter: prefix!(none) / prefix!(centi) / prefix!(centi) / prefix!(centi); "W/cm³", "watt per cubic centimeter", "watts per cubic centimeter";
     watt_per_cubic_millimeter: prefix!(none) / prefix!(milli) / prefix!(milli) / prefix!(milli); "W/mm³", "watt per cubic millimeter", "watts per cubic millimeter";

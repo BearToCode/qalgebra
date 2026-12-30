@@ -3,7 +3,7 @@ use std::ops::{
 };
 
 use crate::{
-    Quantity,
+    Q,
     geometry::{
         axis::{
             Axis,
@@ -82,21 +82,19 @@ impl<Rows, Cols, const R: usize, const C: usize> DivAssign<Scalar> for QMatrix<R
 }
 
 /// Each entry is `Rows[i] / Cols[j]`, so multiplying it by a quantity multiplies the rows.
-impl<Rows, Cols, D, K, const R: usize, const C: usize> Mul<Quantity<D, K>>
-    for QMatrix<Rows, Cols, R, C>
+impl<Rows, Cols, D, K, const R: usize, const C: usize> Mul<Q<D, K>> for QMatrix<Rows, Cols, R, C>
 where
-    Rows: MulBy<Quantity<D, K>>,
+    Rows: MulBy<Q<D, K>>,
 {
     type Output = QMatrix<Rows::Output, Cols, R, C>;
-    fn mul(self, k: Quantity<D, K>) -> Self::Output {
+    fn mul(self, k: Q<D, K>) -> Self::Output {
         QMatrix::from_base(self.0 * k.value)
     }
 }
 
-impl<Rows, Cols, D, K, const R: usize, const C: usize> Mul<QMatrix<Rows, Cols, R, C>>
-    for Quantity<D, K>
+impl<Rows, Cols, D, K, const R: usize, const C: usize> Mul<QMatrix<Rows, Cols, R, C>> for Q<D, K>
 where
-    Rows: MulBy<Quantity<D, K>>,
+    Rows: MulBy<Q<D, K>>,
 {
     type Output = QMatrix<Rows::Output, Cols, R, C>;
     fn mul(self, m: QMatrix<Rows, Cols, R, C>) -> Self::Output {
@@ -105,13 +103,12 @@ where
 }
 
 /// Each entry is `Rows[i] / Cols[j]`, so dividing it by a quantity divides the rows.
-impl<Rows, Cols, D, K, const R: usize, const C: usize> Div<Quantity<D, K>>
-    for QMatrix<Rows, Cols, R, C>
+impl<Rows, Cols, D, K, const R: usize, const C: usize> Div<Q<D, K>> for QMatrix<Rows, Cols, R, C>
 where
-    Rows: DivBy<Quantity<D, K>>,
+    Rows: DivBy<Q<D, K>>,
 {
     type Output = QMatrix<Rows::Output, Cols, R, C>;
-    fn div(self, k: Quantity<D, K>) -> Self::Output {
+    fn div(self, k: Q<D, K>) -> Self::Output {
         QMatrix::from_base(self.0 / k.value)
     }
 }
@@ -142,34 +139,32 @@ where
     }
 }
 
-impl<D, K, const R: usize, const C: usize> Index<(usize, usize)> for Uniform<Quantity<D, K>, R, C> {
-    type Output = Quantity<D, K>;
+impl<D, K, const R: usize, const C: usize> Index<(usize, usize)> for Uniform<Q<D, K>, R, C> {
+    type Output = Q<D, K>;
     fn index(&self, (i, j): (usize, usize)) -> &Self::Output {
-        // Safety: `Quantity` is `repr(transparent)` over its value
+        // Safety: `Q` is `repr(transparent)` over its value
         unsafe { &*(&raw const self.0[(i, j)]).cast() }
     }
 }
 
-impl<D, K, const R: usize, const C: usize> IndexMut<(usize, usize)>
-    for Uniform<Quantity<D, K>, R, C>
-{
+impl<D, K, const R: usize, const C: usize> IndexMut<(usize, usize)> for Uniform<Q<D, K>, R, C> {
     fn index_mut(&mut self, (i, j): (usize, usize)) -> &mut Self::Output {
-        // Safety: `Quantity` is `repr(transparent)` over its value
+        // Safety: `Q` is `repr(transparent)` over its value
         unsafe { &mut *(&raw mut self.0[(i, j)]).cast() }
     }
 }
 
-impl<D, K, const N: usize> Index<usize> for UVector<Quantity<D, K>, N> {
-    type Output = Quantity<D, K>;
+impl<D, K, const N: usize> Index<usize> for UVector<Q<D, K>, N> {
+    type Output = Q<D, K>;
     fn index(&self, i: usize) -> &Self::Output {
-        // Safety: `Quantity` is `repr(transparent)` over its value
+        // Safety: `Q` is `repr(transparent)` over its value
         unsafe { &*(&raw const self.0[(i, 0)]).cast() }
     }
 }
 
-impl<D, K, const N: usize> IndexMut<usize> for UVector<Quantity<D, K>, N> {
+impl<D, K, const N: usize> IndexMut<usize> for UVector<Q<D, K>, N> {
     fn index_mut(&mut self, i: usize) -> &mut Self::Output {
-        // Safety: `Quantity` is `repr(transparent)` over its value
+        // Safety: `Q` is `repr(transparent)` over its value
         unsafe { &mut *(&raw mut self.0[(i, 0)]).cast() }
     }
 }

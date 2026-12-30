@@ -1,9 +1,9 @@
-//! Implementation of [`Debug`] for [`Quantity`].
+//! Implementation of [`Debug`] for [`Q`].
 
 use std::fmt;
 
 use crate::{
-    Quantity,
+    Q,
     scalar::{Scalar, dimension::Dimension},
 };
 
@@ -72,12 +72,12 @@ impl HasUnit for Scalar {
     const UNIT: BaseUnit = BaseUnit([0; 7]);
 }
 
-impl<D: Dimension, K> HasUnit for Quantity<D, K> {
+impl<D: Dimension, K> HasUnit for Q<D, K> {
     const UNIT: BaseUnit = BaseUnit::of::<D>();
 }
 
 /// The value and its unit in the base units of the SI, as `9.81 m/s²`.
-impl<D: Dimension, K> fmt::Debug for Quantity<D, K> {
+impl<D: Dimension, K> fmt::Debug for Q<D, K> {
     #[inline]
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         self.value.fmt(f)?;
