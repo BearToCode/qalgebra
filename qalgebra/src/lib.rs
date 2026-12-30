@@ -32,6 +32,7 @@ pub use geometry::{
         arithmetic::{Derivative, Product, Quotient},
         marker::{Inverse, Same},
     },
+    conversions::{Homogeneous2, Homogeneous3},
     matrix::{QMatrix, Uniform},
     vector::{
         QVector, UVector,
